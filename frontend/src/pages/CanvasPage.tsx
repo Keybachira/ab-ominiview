@@ -778,8 +778,8 @@ function CanvasInner({ data, projects, onBoardChanged, onImported }: { data: Boa
               {selCount >= 2 && (
                 <>
                   {([['Esq', 'Alinhar à esquerda', 'left'], ['Centro H', 'Centrar horizontalmente', 'hcenter'], ['Dir', 'Alinhar à direita', 'right'],
-                    ['Topo', 'Alinhar ao topo', 'top'], ['Centro V', 'Centrar verticalmente', 'vcenter'], ['Base', 'Alinhar à base', 'bottom'],
-                    ['Dist H', 'Distribuir horizontalmente', 'dist-h'], ['Dist V', 'Distribuir verticalmente', 'dist-v']] as const).map(([label, title, mode]) => (
+                  ['Topo', 'Alinhar ao topo', 'top'], ['Centro V', 'Centrar verticalmente', 'vcenter'], ['Base', 'Alinhar à base', 'bottom'],
+                  ['Dist H', 'Distribuir horizontalmente', 'dist-h'], ['Dist V', 'Distribuir verticalmente', 'dist-v']] as const).map(([label, title, mode]) => (
                     <button key={mode} title={title} onClick={() => alignSelected(mode)}
                       className="px-2 h-8 font-mono text-[10px] text-ink-300 hover:text-acid hover:bg-ink-800 cursor-pointer">{label}</button>
                   ))}
@@ -965,8 +965,8 @@ export default function CanvasPage() {
         {!err && !data && <div className="p-6 text-xs text-ink-400">A carregar canvas…</div>}
         {!err && data && (
           <ReactFlowProvider>
-            <CanvasInner key={data.board.id} data={data} projects={projects} onBoardChanged={() => api.board(boardId as number).then(setData).catch(() => {})}
-              onImported={(newId) => { loadBoards().then(() => selectBoard(newId)).catch(() => {}) }} />
+            <CanvasInner key={data.board.id} data={data} projects={projects} onBoardChanged={() => api.board(boardId as number).then(setData).catch(() => { })}
+              onImported={(newId) => { loadBoards().then(() => selectBoard(newId)).catch(() => { }) }} />
           </ReactFlowProvider>
         )}
       </div>
