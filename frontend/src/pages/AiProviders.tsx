@@ -69,7 +69,7 @@ export default function AiProvidersPage() {
       <PageHeader title="AI Providers" subtitle="Gestão de fornecedores de IA, modelos e routing por funcionalidade." />
 
       {!meta?.vault_available && (
-        <div className="mb-4 p-3 border border-rose bg-[#2a1116] text-rose text-xs">
+        <div className="mb-4 p-3 border ov-legacy-error text-xs">
           A chave mestra (OMNIVIEW_MASTER_KEY) não está disponível. As operações com credenciais estão bloqueadas.
         </div>
       )}
@@ -122,8 +122,8 @@ export default function AiProvidersPage() {
             {models.map((m) => (
               <div key={m.id} className="flex items-center gap-2 px-2.5 py-2 bg-ink-850 border border-ink-700 text-xs">
                 <span className="truncate flex-1">{m.display_name || m.model_id}</span>
-                {m.supports_tools && <Badge color="#4cc9f0">tools</Badge>}
-                {m.supports_images && <Badge color="#a78bfa">img</Badge>}
+                {m.supports_tools && <Badge color="var(--ov-cyan)">tools</Badge>}
+                {m.supports_images && <Badge color="var(--ov-violet)">img</Badge>}
                 {m.context_window && <span className="font-mono text-[9px] text-ink-500">{m.context_window}</span>}
                 {m.available ? <Check size={11} className="text-acid" /> : <X size={11} className="text-rose" />}
               </div>

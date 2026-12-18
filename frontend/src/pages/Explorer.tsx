@@ -182,7 +182,7 @@ export default function Explorer() {
                 className={`w-full text-left px-3 py-2.5 border-l-2 transition-colors cursor-pointer ${active ? 'border-acid bg-ink-800' : 'border-transparent hover:bg-ink-850'}`}>
                 <div className="flex items-center gap-2">
                   <span className={`text-xs font-medium truncate flex-1 ${active ? 'text-ink-100' : 'text-ink-300'}`}>{p.name}</span>
-                  <Badge color={ANALYSIS_COLOR[p.analysis_status] || '#7b869a'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
+                  <Badge color={ANALYSIS_COLOR[p.analysis_status] || 'var(--ov-text-3)'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
                 </div>
                 <div className="text-[10px] text-ink-500 mt-0.5 truncate">{p.app_type || 'tipo n/d'}{p.imported_project_id ? ' · importado' : ''}</div>
                 <div className="flex flex-wrap gap-1 mt-1.5">
@@ -207,10 +207,10 @@ export default function Explorer() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-semibold tracking-tight">{detail.name}</h1>
-                  {detail.app_type && <Badge color="#4cc9f0">{detail.app_type}</Badge>}
-                  {detail.is_monorepo && <Badge color="#a78bfa"><Layers size={9} /> monorepo · {detail.modules.length} módulo(s)</Badge>}
-                  {detail.imported_project_id ? <Badge color="#d4ff3f">importado · projeto #{detail.imported_project_id}</Badge> : <Badge color="#fbbf24">só descoberto</Badge>}
-                  {!detail.exists && <Badge color="#fb7185">pasta ausente</Badge>}
+                  {detail.app_type && <Badge color="var(--ov-cyan)">{detail.app_type}</Badge>}
+                  {detail.is_monorepo && <Badge color="var(--ov-violet)"><Layers size={9} /> monorepo · {detail.modules.length} módulo(s)</Badge>}
+                  {detail.imported_project_id ? <Badge color="var(--ov-accent)">importado · projeto #{detail.imported_project_id}</Badge> : <Badge color="var(--ov-amber)">só descoberto</Badge>}
+                  {!detail.exists && <Badge color="var(--ov-rose)">pasta ausente</Badge>}
                 </div>
                 <div className="font-mono text-[11px] text-ink-500 mt-1 break-all">{detail.path}</div>
               </div>
@@ -245,14 +245,14 @@ export default function Explorer() {
                     <span>{STAGE_LABEL[detail.analysis?.stage || 'structure'] || 'A preparar análise…'}</span>
                     <span className="font-mono">{progressOf(detail.analysis)}%</span>
                   </div>
-                  <Progress value={progressOf(detail.analysis)} color="#4cc9f0" height={6} />
+                  <Progress value={progressOf(detail.analysis)} color="var(--ov-cyan)" height={6} />
                   <p className="text-[11px] text-ink-500">A análise lê apenas metadados e manifestos do projeto. Nenhum script ou build é executado.</p>
                 </div>
               </Panel>
             )}
 
             {detail.analysis?.status === 'error' && (
-              <div className="mb-4 p-3 border border-[#5b2530] bg-[#2a1116] text-rose text-xs flex items-start gap-2">
+              <div className="mb-4 p-3 border ov-legacy-error text-xs flex items-start gap-2">
                 <AlertTriangle size={14} className="mt-0.5 shrink-0" />
                 <div className="flex-1">A análise falhou: {detail.analysis.error || 'erro desconhecido'}.</div>
                 <Btn variant="outline" onClick={runAnalysis} className="text-[11px]">Tentar novamente</Btn>
@@ -352,21 +352,21 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
   const [showAllDeps, setShowAllDeps] = useState(false)
   return (
     <div className="space-y-3">
-      <Panel title="Resumo factual" action={<Badge color="#4cc9f0">FACTO</Badge>}>
+      <Panel title="Resumo factual" action={<Badge color="var(--ov-cyan)">FACTO</Badge>}>
         <div className="p-4 space-y-2">
           <p className="text-xs text-ink-200 leading-relaxed">{rep.summary}</p>
           {rep.facts?.description && <p className="text-[11.5px] text-ink-400 leading-relaxed">{rep.facts.description}</p>}
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {rep.stack.languages.map((l) => <Badge key={l.name} color="#a8b2c4">{l.name}{l.files ? ` · ${l.files}` : ''}</Badge>)}
-            {rep.stack.frameworks.map((f) => <Badge key={f} color="#d4ff3f">{f}</Badge>)}
-            {rep.stack.technologies.filter((t) => !rep.stack.frameworks.includes(t)).map((t) => <Badge key={t} color="#4cc9f0">{t}</Badge>)}
+            {rep.stack.languages.map((l) => <Badge key={l.name} color="var(--ov-text-2)">{l.name}{l.files ? ` · ${l.files}` : ''}</Badge>)}
+            {rep.stack.frameworks.map((f) => <Badge key={f} color="var(--ov-accent)">{f}</Badge>)}
+            {rep.stack.technologies.filter((t) => !rep.stack.frameworks.includes(t)).map((t) => <Badge key={t} color="var(--ov-cyan)">{t}</Badge>)}
           </div>
           <div className="text-[10px] text-ink-500 pt-1">Análise gerada em {fmtDateTime(rep.generated_at)} · dados de {detail.path}</div>
         </div>
       </Panel>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        <Panel title="Arquitetura identificada" action={<Badge color="#a78bfa">INFERÊNCIA · confiança {rep.architecture.confidence}</Badge>}>
+        <Panel title="Arquitetura identificada" action={<Badge color="var(--ov-violet)">INFERÊNCIA · confiança {rep.architecture.confidence}</Badge>}>
           <div className="p-4 space-y-2">
             <div className="text-sm text-ink-100 font-medium">{rep.architecture.pattern}</div>
             <div className="text-[11px] text-ink-400">{rep.architecture.note}</div>
@@ -380,14 +380,14 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
               <div className="pt-1">
                 <span className="mono-label block mb-1">Módulos / pastas principais</span>
                 <div className="flex flex-wrap gap-1.5">
-                  {rep.modules.map((m) => <Badge key={m.path + m.name} color={m.kind === 'workspace' ? '#a78bfa' : '#a8b2c4'}>{m.name}{m.files ? ` · ${m.files}` : ''}</Badge>)}
+                  {rep.modules.map((m) => <Badge key={m.path + m.name} color={m.kind === 'workspace' ? 'var(--ov-violet)' : 'var(--ov-text-2)'}>{m.name}{m.files ? ` · ${m.files}` : ''}</Badge>)}
                 </div>
               </div>
             )}
           </div>
         </Panel>
 
-        <Panel title="Documentação e scripts" action={<Badge color="#4cc9f0">FACTO</Badge>}>
+        <Panel title="Documentação e scripts" action={<Badge color="var(--ov-cyan)">FACTO</Badge>}>
           <div className="p-4 space-y-3">
             <div>
               <div className="mono-label mb-1">Documentação</div>
@@ -398,7 +398,7 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
                 </>
               ) : <div className="text-[11px] text-amber">Sem README.md na raiz.</div>}
               {rep.docs.documents.length > 0 && (
-                <div className="flex flex-wrap gap-1 mt-2">{rep.docs.documents.slice(0, 10).map((d) => <Badge key={d.path} color="#7b869a">{d.path}</Badge>)}</div>
+                <div className="flex flex-wrap gap-1 mt-2">{rep.docs.documents.slice(0, 10).map((d) => <Badge key={d.path} color="var(--ov-text-3)">{d.path}</Badge>)}</div>
               )}
             </div>
             <div>
@@ -419,18 +419,18 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
           </div>
         </Panel>
 
-        <Panel title="Testes e build" action={<Badge color={rep.tests.has_tests ? '#d4ff3f' : '#fbbf24'}>{rep.tests.has_tests ? 'Com testes' : 'Sem testes'}</Badge>}>
+        <Panel title="Testes e build" action={<Badge color={rep.tests.has_tests ? 'var(--ov-accent)' : 'var(--ov-amber)'}>{rep.tests.has_tests ? 'Com testes' : 'Sem testes'}</Badge>}>
           <div className="p-4 space-y-3">
             <div>
               <div className="mono-label mb-1">Testes identificados</div>
               <div className="text-xs text-ink-100">{rep.tests.test_files_count} ficheiro(s) de teste {rep.tests.frameworks.length ? `· ${rep.tests.frameworks.join(', ')}` : ''}</div>
-              {rep.tests.examples.length > 0 && <div className="flex flex-wrap gap-1 mt-1.5">{rep.tests.examples.slice(0, 10).map((e) => <Badge key={e} color="#7b869a">{e}</Badge>)}</div>}
+              {rep.tests.examples.length > 0 && <div className="flex flex-wrap gap-1 mt-1.5">{rep.tests.examples.slice(0, 10).map((e) => <Badge key={e} color="var(--ov-text-3)">{e}</Badge>)}</div>}
               <div className="text-[10px] text-ink-500 mt-1.5">{rep.tests.note}</div>
             </div>
             <div>
               <div className="mono-label mb-1">Configuração de build</div>
               <div className="flex flex-wrap gap-1">
-                {rep.build.tools.length === 0 ? <span className="text-[11px] text-ink-500">Nenhuma ferramenta de build explícita detetada.</span> : rep.build.tools.map((t) => <Badge key={t} color="#a78bfa">{t}</Badge>)}
+                {rep.build.tools.length === 0 ? <span className="text-[11px] text-ink-500">Nenhuma ferramenta de build explícita detetada.</span> : rep.build.tools.map((t) => <Badge key={t} color="var(--ov-violet)">{t}</Badge>)}
               </div>
               {rep.build.scripts.length > 0 && (
                 <div className="mt-1.5 space-y-1">{rep.build.scripts.slice(0, 6).map((s, i) => <div key={i} className="text-[11px] text-ink-300"><span className="font-mono text-acid">{s.name}</span> <span className="font-mono text-ink-500">{s.command}</span></div>)}</div>
@@ -440,7 +440,7 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
           </div>
         </Panel>
 
-        <Panel title="Estado do Git" action={<Badge color={rep.git.present ? '#d4ff3f' : '#7b869a'}>{rep.git.present ? 'Repositório presente' : 'Sem Git'}</Badge>}>
+        <Panel title="Estado do Git" action={<Badge color={rep.git.present ? 'var(--ov-accent)' : 'var(--ov-text-3)'}>{rep.git.present ? 'Repositório presente' : 'Sem Git'}</Badge>}>
           <div className="p-4">
             {rep.git.present ? (
               <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px]">
@@ -456,7 +456,7 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
         </Panel>
       </div>
 
-      <Panel title={`Dependências (${rep.dependencies.total})`} action={<Badge color="#4cc9f0">FACTO</Badge>}>
+      <Panel title={`Dependências (${rep.dependencies.total})`} action={<Badge color="var(--ov-cyan)">FACTO</Badge>}>
         <div className="p-4">
           {rep.dependencies.by_ecosystem.length === 0 ? <div className="text-[11px] text-ink-500">Nenhuma dependência declarada nos manifestos.</div> : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
@@ -485,16 +485,16 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
       </Panel>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        <Panel title={`Problemas estruturais identificados (${rep.issues.length})`} action={<Badge color="#4cc9f0">FACTO</Badge>}>
+        <Panel title={`Problemas estruturais identificados (${rep.issues.length})`} action={<Badge color="var(--ov-cyan)">FACTO</Badge>}>
           <div className="p-3 space-y-2">
             {rep.issues.length === 0 && <div className="flex items-center gap-2 text-xs text-ink-300 p-2"><CheckCircle2 size={14} className="text-acid" /> Nenhum problema estrutural detetado pelas regras atuais.</div>}
             {rep.issues.map((it, i) => (
               <div key={i} className="flex gap-2 p-2.5 bg-ink-850 border border-ink-700">
-                <span className="w-1 self-stretch shrink-0" style={{ background: SEVERITY_COLOR[it.severity] || '#7b869a' }} />
+                <span className="w-1 self-stretch shrink-0" style={{ background: SEVERITY_COLOR[it.severity] || 'var(--ov-text-3)' }} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-ink-100 font-medium">{it.title}</span>
-                    <Badge color={SEVERITY_COLOR[it.severity] || '#7b869a'}>{SEVERITY_LABEL[it.severity] || it.severity}</Badge>
+                    <Badge color={SEVERITY_COLOR[it.severity] || 'var(--ov-text-3)'}>{SEVERITY_LABEL[it.severity] || it.severity}</Badge>
                   </div>
                   <div className="text-[11px] text-ink-400 mt-0.5">{it.detail}</div>
                   <div className="font-mono text-[10px] text-ink-500 mt-1">Evidência: {it.evidence}</div>
@@ -504,7 +504,7 @@ function ReportView({ detail, rep }: { detail: LocalDetail; rep: LocalReport }) 
           </div>
         </Panel>
 
-        <Panel title={`Sugestões (${rep.suggestions.length})`} action={<Badge color="#d4ff3f">SUGESTÃO</Badge>}>
+        <Panel title={`Sugestões (${rep.suggestions.length})`} action={<Badge color="var(--ov-accent)">SUGESTÃO</Badge>}>
           <div className="p-3 space-y-2">
             {rep.suggestions.length === 0 && <div className="text-[11px] text-ink-500 p-2">Sem sugestões automáticas. Avalie o projeto manualmente.</div>}
             {rep.suggestions.map((s, i) => (
@@ -544,10 +544,10 @@ function StructureView({ detail, rep }: { detail: LocalDetail; rep: LocalReport 
         ))}
       </div>
       {(rep.structure.truncated || rep.structure.snapshot_truncated) && (
-        <div className="text-[11px] text-amber border border-amber/40 bg-[#221a0a] p-2">Projeto grande: a análise foi limitada por profundidade/número de ficheiros. Os resultados cobrem a parte percorrida.</div>
+        <div className="text-[11px] ov-legacy-warn p-2">Projeto grande: a análise foi limitada por profundidade/número de ficheiros. Os resultados cobrem a parte percorrida.</div>
       )}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        <Panel title="Árvore de diretórios (2 níveis)" action={<Badge color="#4cc9f0">FACTO</Badge>}>
+        <Panel title="Árvore de diretórios (2 níveis)" action={<Badge color="var(--ov-cyan)">FACTO</Badge>}>
           <pre className="p-4 text-[11px] leading-relaxed font-mono text-ink-300 overflow-x-auto max-h-[460px] overflow-y-auto">{rep.structure.tree_lines.join('\n') || '(sem ficheiros)'}</pre>
         </Panel>
         <div className="space-y-3">
@@ -571,14 +571,14 @@ function StructureView({ detail, rep }: { detail: LocalDetail; rep: LocalReport 
               {Object.entries(rep.structure.language_counts).slice(0, 12).map(([name, n]) => (
                 <div key={name}>
                   <div className="flex justify-between text-[11px] mb-0.5"><span className="text-ink-300">{name}</span><span className="font-mono text-ink-500">{n}</span></div>
-                  <Progress value={(n / Math.max(1, rep.structure.language_counts[Object.keys(rep.structure.language_counts)[0]])) * 100} color="#4cc9f0" height={3} />
+                  <Progress value={(n / Math.max(1, rep.structure.language_counts[Object.keys(rep.structure.language_counts)[0]])) * 100} color="var(--ov-cyan)" height={3} />
                 </div>
               ))}
             </div>
           </Panel>
           <Panel title="Configurações detetadas">
             <div className="p-3 flex flex-wrap gap-1.5">
-              {detail.configs.length === 0 ? <span className="text-[11px] text-ink-500">Sem ficheiros de configuração na raiz.</span> : detail.configs.map((c) => <Badge key={c} color="#a8b2c4">{c}</Badge>)}
+              {detail.configs.length === 0 ? <span className="text-[11px] text-ink-500">Sem ficheiros de configuração na raiz.</span> : detail.configs.map((c) => <Badge key={c} color="var(--ov-text-2)">{c}</Badge>)}
               {detail.markers.length > 0 && <div className="w-full text-[10px] text-ink-500 mt-1">Marcadores: {detail.markers.join(', ')}</div>}
             </div>
           </Panel>
@@ -608,14 +608,14 @@ function ChangesView({ detail, changes, onSync, onClear, busy }: {
           <div className="divide-y divide-ink-800">
             {changes.map((c) => (
               <div key={c.id} className="px-4 py-2.5 flex items-start gap-3">
-                <span className="w-1 self-stretch shrink-0" style={{ background: CHANGE_COLOR[c.change_type] || '#7b869a' }} />
+                <span className="w-1 self-stretch shrink-0" style={{ background: CHANGE_COLOR[c.change_type] || 'var(--ov-text-3)' }} />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge color={CHANGE_COLOR[c.change_type] || '#7b869a'}>{CHANGE_LABEL[c.change_type] || c.change_type}</Badge>
+                    <Badge color={CHANGE_COLOR[c.change_type] || 'var(--ov-text-3)'}>{CHANGE_LABEL[c.change_type] || c.change_type}</Badge>
                     <span className="font-mono text-[11px] text-ink-100 break-all">{c.path}</span>
-                    {c.is_config && <Badge color="#fbbf24">configuração</Badge>}
-                    {c.kind === 'directory' && <Badge color="#a78bfa">estrutura</Badge>}
-                    <Badge color={c.source === 'watch' ? '#4cc9f0' : '#a8b2c4'}>{c.source === 'watch' ? 'evento do sistema' : 'sincronização manual'}</Badge>
+                    {c.is_config && <Badge color="var(--ov-amber)">configuração</Badge>}
+                    {c.kind === 'directory' && <Badge color="var(--ov-violet)">estrutura</Badge>}
+                    <Badge color={c.source === 'watch' ? 'var(--ov-cyan)' : 'var(--ov-text-2)'}>{c.source === 'watch' ? 'evento do sistema' : 'sincronização manual'}</Badge>
                   </div>
                   <div className="text-[10px] text-ink-500 mt-1">{c.summary}</div>
                 </div>

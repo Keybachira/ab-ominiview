@@ -7,15 +7,15 @@ import { useUI } from '../lib/store'
 import { Empty, PageHeader, Panel } from '../components/ui'
 
 const SEV: Record<string, { label: string; color: string; icon: typeof Info }> = {
-  critical: { label: 'Crítico', color: '#fb7185', icon: ShieldAlert },
-  warning: { label: 'Alerta', color: '#fbbf24', icon: TriangleAlert },
-  opportunity: { label: 'Oportunidade', color: '#d4ff3f', icon: Lightbulb },
-  info: { label: 'Info', color: '#4cc9f0', icon: Info },
+  critical: { label: 'Crítico', color: 'var(--ov-rose)', icon: ShieldAlert },
+  warning: { label: 'Alerta', color: 'var(--ov-amber)', icon: TriangleAlert },
+  opportunity: { label: 'Oportunidade', color: 'var(--ov-accent)', icon: Lightbulb },
+  info: { label: 'Info', color: 'var(--ov-cyan)', icon: Info },
 }
 const KIND: Record<string, { label: string; color: string; hint: string }> = {
-  fact: { label: 'Facto', color: '#a8b2c4', hint: 'Medido diretamente nos dados' },
-  estimate: { label: 'Estimativa', color: '#4cc9f0', hint: 'Calculado por regra simples' },
-  forecast: { label: 'Previsão', color: '#fbbf24', hint: 'Projeção sobre o futuro' },
+  fact: { label: 'Facto', color: 'var(--ov-text-2)', hint: 'Medido diretamente nos dados' },
+  estimate: { label: 'Estimativa', color: 'var(--ov-cyan)', hint: 'Calculado por regra simples' },
+  forecast: { label: 'Previsão', color: 'var(--ov-amber)', hint: 'Projeção sobre o futuro' },
 }
 const CAT: Record<string, string> = {
   deadline: 'Prazos', blocker: 'Bloqueios', dependency: 'Dependências', inconsistency: 'Inconsistências', milestone: 'Milestones',
@@ -30,13 +30,13 @@ function Card({ f, projectName }: { f: Insight; projectName?: string }) {
   return (
     <div className="bg-ink-900 border border-ink-700 brutal-hover anim-in">
       <div className="flex gap-3 p-3.5">
-        <div className="w-8 h-8 shrink-0 flex items-center justify-center border" style={{ borderColor: `${sev.color}55`, background: `${sev.color}14` }}>
+        <div className="w-8 h-8 shrink-0 flex items-center justify-center border rounded-xl" style={{ borderColor: `color-mix(in srgb, ${sev.color} 36%, transparent)`, background: `color-mix(in srgb, ${sev.color} 10%, transparent)` }}>
           <Icon size={15} style={{ color: sev.color }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5" style={{ color: sev.color, border: `1px solid ${sev.color}55` }}>{sev.label}</span>
-            <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5" title={kind.hint} style={{ color: kind.color, border: `1px solid ${kind.color}55` }}>{kind.label}</span>
+            <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-md" style={{ color: sev.color, border: `1px solid color-mix(in srgb, ${sev.color} 36%, transparent)` }}>{sev.label}</span>
+            <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-md" title={kind.hint} style={{ color: kind.color, border: `1px solid color-mix(in srgb, ${kind.color} 36%, transparent)` }}>{kind.label}</span>
             <span className="font-mono text-[9px] text-ink-500 uppercase">{CAT[f.category] || f.category}</span>
             {f.project_id && <Link to={`/projects/${f.project_id}`} className="text-[10px] text-cyan hover:underline ml-auto">↗ {projectName || `Projeto #${f.project_id}`}</Link>}
           </div>

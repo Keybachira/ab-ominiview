@@ -69,7 +69,7 @@ export function ProjectFormModal({ open, onClose, initial, onSave }: {
           <Field label="Prazo"><Input type="date" value={f.due_date} onChange={set('due_date')} /></Field>
           <Field label="Orçamento (opcional)"><Input type="number" min={0} step="100" value={f.budget} onChange={set('budget')} placeholder="0" /></Field>
         </div>
-        {error && <div className="text-xs text-rose border border-[#5b2530] bg-[#2a1116] p-2">{error}</div>}
+        {error && <div className="text-xs ov-legacy-error p-2">{error}</div>}
         <div className="flex justify-end gap-2 pt-1">
           <Btn variant="ghost" onClick={onClose}>Cancelar</Btn>
           <Btn variant="primary" onClick={submit} disabled={busy}>{busy ? 'A guardar…' : 'Guardar projeto'}</Btn>
@@ -155,7 +155,7 @@ export default function Projects() {
               <div className="flex items-center gap-1.5 flex-wrap mb-3">
                 <StatusBadge s={p.status} />
                 <PriorityBadge p={p.priority} />
-                {p.category && <Badge color="#a8b2c4">{p.category}</Badge>}
+                {p.category && <Badge color="var(--ov-text-2)">{p.category}</Badge>}
               </div>
               <div className="mb-3">
                 <div className="flex justify-between text-[10px] text-ink-500 mb-1">

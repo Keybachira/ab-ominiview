@@ -189,7 +189,7 @@ export default function OnboardingWizard({ open, onClose }: Props) {
 
         <div className="flex-1 overflow-y-auto p-5 min-h-[300px]">
           {error && (
-            <div className="mb-3 p-2.5 border border-[#5b2530] bg-[#2a1116] text-rose text-xs flex items-start gap-2">
+            <div className="mb-3 p-2.5 border ov-legacy-error text-xs flex items-start gap-2">
               <AlertTriangle size={14} className="mt-0.5 shrink-0" /> <span className="flex-1">{error}</span>
             </div>
           )}
@@ -273,7 +273,7 @@ export default function OnboardingWizard({ open, onClose }: Props) {
                 </div>
                 <Btn onClick={scan} disabled={busy}><RefreshCw size={12} /> Reanalisar</Btn>
               </div>
-              {scanInfo?.errors.length ? <div className="text-[11px] text-amber border border-amber/40 bg-[#221a0a] p-2">Algumas pastas não puderam ser lidas: {scanInfo.errors.join(' · ')}</div> : null}
+              {scanInfo?.errors.length ? <div className="text-[11px] ov-legacy-warn p-2">Algumas pastas não puderam ser lidas: {scanInfo.errors.join(' · ')}</div> : null}
               <ProjectPickList projects={found} selected={null} onToggle={() => {}} />
               <div className="flex justify-between pt-1">
                 <Btn variant="ghost" onClick={() => setStep(1)}><ArrowLeft size={13} /> Pastas</Btn>
@@ -345,10 +345,10 @@ export default function OnboardingWizard({ open, onClose }: Props) {
                     <div key={t.local_id} className="bg-ink-850 border border-ink-700 p-3">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="text-xs text-ink-100 flex-1 truncate">{nameOf(t.local_id)}</span>
-                        <Badge color={ANALYSIS_COLOR[status] || '#7b869a'}>{ANALYSIS_LABEL[status] || status}</Badge>
+                        <Badge color={ANALYSIS_COLOR[status] || 'var(--ov-text-3)'}>{ANALYSIS_LABEL[status] || status}</Badge>
                         <span className="font-mono text-[10px] text-ink-400 w-[36px] text-right">{pct}%</span>
                       </div>
-                      <Progress value={pct} color={ANALYSIS_COLOR[status] || '#7b869a'} height={4} />
+                      <Progress value={pct} color={ANALYSIS_COLOR[status] || 'var(--ov-text-3)'} height={4} />
                       <div className="text-[10px] text-ink-500 mt-1.5">{a?.error ? `Erro: ${a.error}` : STAGE_LABEL[a?.stage || 'structure'] || a?.stage || 'Em fila…'}</div>
                     </div>
                   )
@@ -411,21 +411,21 @@ function ProjectPickList({ projects, selected, onToggle }: {
         return (
           <label key={p.id} className={`flex items-start gap-3 border p-3 transition-colors ${isSel ? 'border-acid/60 bg-ink-850' : 'border-ink-700 bg-ink-850/60'} ${selected && pickable ? 'cursor-pointer hover:border-ink-500' : ''}`}>
             {selected && (
-              <input type="checkbox" checked={isSel} disabled={!pickable} onChange={() => pickable && onToggle(p.id)} className="mt-1 accent-[#d4ff3f]" />
+              <input type="checkbox" checked={isSel} disabled={!pickable} onChange={() => pickable && onToggle(p.id)} className="mt-1 accent-[var(--ov-accent)]" />
             )}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-sm font-medium text-ink-100">{p.name}</span>
-                {p.app_type && <Badge color="#4cc9f0">{p.app_type}</Badge>}
-                {p.is_monorepo && <Badge color="#a78bfa"><Layers size={9} /> Monorepo · {p.modules.length} módulo(s)</Badge>}
-                {imported && <Badge color="#d4ff3f"><Check size={9} /> Já importado</Badge>}
-                {!p.exists && <Badge color="#fb7185">Pasta ausente</Badge>}
-                {p.git_present && <Badge color="#a8b2c4"><GitBranch size={9} /> {p.git_branch || 'git'}</Badge>}
+                {p.app_type && <Badge color="var(--ov-cyan)">{p.app_type}</Badge>}
+                {p.is_monorepo && <Badge color="var(--ov-violet)"><Layers size={9} /> Monorepo · {p.modules.length} módulo(s)</Badge>}
+                {imported && <Badge color="var(--ov-accent)"><Check size={9} /> Já importado</Badge>}
+                {!p.exists && <Badge color="var(--ov-rose)">Pasta ausente</Badge>}
+                {p.git_present && <Badge color="var(--ov-text-2)"><GitBranch size={9} /> {p.git_branch || 'git'}</Badge>}
               </div>
               <div className="font-mono text-[10px] text-ink-500 mt-1 truncate" title={p.path}>{p.path}</div>
               <div className="flex flex-wrap gap-1 mt-2">
-                {p.languages.slice(0, 4).map((l) => <Badge key={l} color="#7b869a">{l}</Badge>)}
-                {p.frameworks.slice(0, 5).map((f) => <Badge key={f} color="#d4ff3f">{f}</Badge>)}
+                {p.languages.slice(0, 4).map((l) => <Badge key={l} color="var(--ov-text-3)">{l}</Badge>)}
+                {p.frameworks.slice(0, 5).map((f) => <Badge key={f} color="var(--ov-accent)">{f}</Badge>)}
                 <span className="font-mono text-[10px] text-ink-600 ml-1">{p.file_count} ficheiro(s) · {fmtBytes(0)}</span>
               </div>
             </div>

@@ -1,0 +1,633 @@
+/* ============================================================
+   OMNIVIEW — Pearl / Glass design tokens
+   Light is the default; [data-theme="dark"] mirrors the language.
+   ============================================================ */
+
+@theme {
+  /* Legacy semantic tokens (light values). Remapped per theme so every
+     existing page stays legible without edits. */
+  --color-ink-950: #f5f2ec;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #faf8f5;
+  --color-ink-800: #f1ede7;
+  --color-ink-700: #e3ddd4;
+  --color-ink-600: #cfc7bc;
+  --color-ink-500: #776f66;
+  --color-ink-400: #5f5952;
+  --color-ink-300: #423e39;
+  --color-ink-100: #1d1b19;
+  --color-acid: #cf3d22;
+  --color-acid-dim: #ad321b;
+  --color-cyan: #2f6472;
+  --color-rose: #b3261e;
+  --color-amber: #8a5a12;
+
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ---------- Theme tokens ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ov-bg: #f2efe9;
+  --ov-shell-bg:
+    radial-gradient(58% 50% at 52% 10%, rgba(255, 255, 255, 0.98), transparent 72%),
+    radial-gradient(42% 38% at 86% 82%, rgba(207, 61, 34, 0.06), transparent 70%),
+    radial-gradient(50% 42% at 14% 84%, rgba(148, 174, 200, 0.2), transparent 72%),
+    linear-gradient(135deg, #f5f2ec 0%, #f2efe9 46%, #e7ebef 100%);
+  --ov-hero-bg:
+    radial-gradient(120% 85% at 50% 24%, #ffffff 0%, rgba(255, 255, 255, 0.55) 34%, transparent 66%),
+    radial-gradient(80% 60% at 8% 100%, rgba(207, 61, 34, 0.075), transparent 62%),
+    linear-gradient(158deg, #fcfbf9 0%, #f2efea 48%, #e7eaed 100%);
+  --ov-grid-line: rgba(42, 35, 28, 0.05);
+  --ov-grid-strong: rgba(42, 35, 28, 0.08);
+  --ov-surface: rgba(255, 255, 255, 0.62);
+  --ov-surface-strong: rgba(255, 255, 255, 0.84);
+  --ov-surface-solid: #fbfaf7;
+  --ov-surface-muted: rgba(243, 240, 234, 0.74);
+  --ov-text: #1c1a18;
+  --ov-text-2: #4b4640;
+  --ov-text-3: #69625b;
+  --ov-border: rgba(35, 29, 23, 0.1);
+  --ov-border-strong: rgba(35, 29, 23, 0.18);
+  --ov-border-soft: rgba(35, 29, 23, 0.07);
+  --ov-rail-bg: rgba(255, 255, 255, 0.5);
+  --ov-topbar-bg: rgba(245, 242, 237, 0.76);
+  --ov-accent: #cf3d22;
+  --ov-accent-hover: #b9341c;
+  --ov-accent-strong: #a62f19;
+  --ov-on-accent: #fffaf6;
+  --ov-accent-soft: rgba(207, 61, 34, 0.1);
+  --ov-accent-soft-2: rgba(207, 61, 34, 0.2);
+  --ov-accent-shadow: rgba(207, 61, 34, 0.36);
+  --ov-accent-glow: rgba(255, 118, 82, 0.55);
+  --ov-violet: #6d4aa8;
+  --ov-cyan: #2f6472;
+  --ov-rose: #b3261e;
+  --ov-amber: #8a5a12;
+  --ov-ring: rgba(207, 61, 34, 0.45);
+  --ov-scroll-thumb: rgba(50, 43, 35, 0.2);
+  --ov-track-tick: rgba(255, 255, 255, 0.62);
+  --ov-fill-start: #35312d;
+  --ov-fill-end: #8f8880;
+  --ov-fill-risk-start: #e35c3f;
+  --ov-fill-risk-end: #b3341c;
+  --ov-backdrop: rgba(35, 29, 23, 0.24);
+  --ov-minimap-mask: rgba(35, 29, 23, 0.15);
+  --ov-canvas-dot: rgba(35, 29, 23, 0.3);
+  --ov-node-ink: #f6f2ec;
+  --ov-node-ink-soft: rgba(246, 242, 236, 0.74);
+  --ov-toast-bg: rgba(251, 250, 247, 0.94);
+  --ov-white-key: rgba(255, 255, 255, 0.72);
+  --ov-shadow-xs: 0 1px 2px rgba(35, 29, 23, 0.05);
+  --ov-shadow-sm: 0 1px 2px rgba(35, 29, 23, 0.04), 0 10px 24px -16px rgba(35, 29, 23, 0.22);
+  --ov-shadow-md: 0 2px 4px rgba(35, 29, 23, 0.04), 0 20px 44px -24px rgba(35, 29, 23, 0.3);
+  --ov-shadow-lg: 0 4px 10px rgba(35, 29, 23, 0.06), 0 34px 74px -28px rgba(35, 29, 23, 0.38);
+  --ov-glass-blur: blur(18px) saturate(145%);
+  --ov-radius-sm: 10px;
+  --ov-radius-md: 14px;
+  --ov-radius-lg: 20px;
+  --ov-radius-xl: 26px;
+  --ov-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink-950: #111110;
+  --color-ink-900: #1a1917;
+  --color-ink-850: #201f1c;
+  --color-ink-800: #292724;
+  --color-ink-700: #393632;
+  --color-ink-600: #4d4943;
+  --color-ink-500: #8c867d;
+  --color-ink-400: #aea79c;
+  --color-ink-300: #d2cbc1;
+  --color-ink-100: #f5f1ea;
+  --color-acid: #ff7354;
+  --color-acid-dim: #ff947a;
+  --color-cyan: #7dc4d4;
+  --color-rose: #ff8a7e;
+  --color-amber: #f0b35e;
+
+  --ov-bg: #141312;
+  --ov-shell-bg:
+    radial-gradient(58% 50% at 52% 8%, rgba(255, 222, 204, 0.075), transparent 72%),
+    radial-gradient(42% 38% at 86% 82%, rgba(255, 115, 84, 0.11), transparent 70%),
+    radial-gradient(50% 42% at 14% 84%, rgba(94, 116, 138, 0.1), transparent 72%),
+    linear-gradient(135deg, #171615 0%, #131211 48%, #18191c 100%);
+  --ov-hero-bg:
+    radial-gradient(120% 85% at 50% 24%, rgba(255, 238, 226, 0.1) 0%, rgba(255, 238, 226, 0.035) 34%, transparent 66%),
+    radial-gradient(80% 60% at 8% 100%, rgba(255, 115, 84, 0.11), transparent 62%),
+    linear-gradient(158deg, #242220 0%, #1a1917 48%, #151619 100%);
+  --ov-grid-line: rgba(255, 242, 228, 0.035);
+  --ov-grid-strong: rgba(255, 242, 228, 0.07);
+  --ov-surface: rgba(38, 36, 33, 0.62);
+  --ov-surface-strong: rgba(48, 45, 41, 0.84);
+  --ov-surface-solid: #1e1d1a;
+  --ov-surface-muted: rgba(45, 42, 38, 0.68);
+  --ov-text: #f4f0e9;
+  --ov-text-2: #c9c2b8;
+  --ov-text-3: #9f978d;
+  --ov-border: rgba(255, 245, 235, 0.1);
+  --ov-border-strong: rgba(255, 245, 235, 0.19);
+  --ov-border-soft: rgba(255, 245, 235, 0.07);
+  --ov-rail-bg: rgba(27, 25, 23, 0.72);
+  --ov-topbar-bg: rgba(22, 21, 19, 0.72);
+  --ov-accent: #ff7354;
+  --ov-accent-hover: #ff876b;
+  --ov-accent-strong: #ff9d86;
+  --ov-on-accent: #22100a;
+  --ov-accent-soft: rgba(255, 115, 84, 0.14);
+  --ov-accent-soft-2: rgba(255, 115, 84, 0.28);
+  --ov-accent-shadow: rgba(255, 115, 84, 0.34);
+  --ov-accent-glow: rgba(255, 125, 95, 0.6);
+  --ov-violet: #c4b5fd;
+  --ov-cyan: #7dc4d4;
+  --ov-rose: #ff8a7e;
+  --ov-amber: #f0b35e;
+  --ov-ring: rgba(255, 115, 84, 0.55);
+  --ov-scroll-thumb: rgba(255, 245, 235, 0.2);
+  --ov-track-tick: rgba(20, 19, 18, 0.7);
+  --ov-fill-start: #e2dbd1;
+  --ov-fill-end: #928a80;
+  --ov-fill-risk-start: #ff9a82;
+  --ov-fill-risk-end: #ff6a4b;
+  --ov-backdrop: rgba(5, 4, 3, 0.56);
+  --ov-minimap-mask: rgba(0, 0, 0, 0.45);
+  --ov-canvas-dot: rgba(255, 245, 235, 0.22);
+  --ov-toast-bg: rgba(30, 29, 26, 0.94);
+  --ov-white-key: rgba(255, 255, 255, 0.1);
+  --ov-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ov-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 26px -16px rgba(0, 0, 0, 0.65);
+  --ov-shadow-md: 0 2px 5px rgba(0, 0, 0, 0.25), 0 22px 48px -24px rgba(0, 0, 0, 0.72);
+  --ov-shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.3), 0 38px 84px -28px rgba(0, 0, 0, 0.82);
+}
+
+/* ---------- Base ---------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ov-bg);
+  color: var(--ov-text);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--ov-accent-soft-2);
+  color: var(--ov-text);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ov-scroll-thumb);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ov-text-3);
+}
+
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ov-accent);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- Shared primitives ---------- */
+.ov-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ov-text-3);
+}
+
+.ov-mono {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ov-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-health-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ov-text-3);
+}
+.ov-health-dot.is-warning {
+  background: var(--ov-accent);
+  box-shadow: 0 0 0 3px var(--ov-accent-soft);
+}
+.ov-health-dot.is-critical {
+  background: var(--ov-accent);
+  box-shadow: 0 0 0 3px var(--ov-accent-soft-2), 0 0 10px var(--ov-accent-shadow);
+  animation: ovPulseDot 1.6s ease-in-out infinite;
+}
+
+.ov-pulse-dot {
+  display: inline-block;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ov-text-3);
+}
+.ov-pulse-dot.is-alert {
+  background: var(--ov-accent);
+  box-shadow: 0 0 0 3px var(--ov-accent-soft);
+  animation: ovPulseDot 1.4s ease-in-out infinite;
+}
+
+.ov-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  border: 1px solid var(--ov-border-strong);
+  background: var(--ov-surface-solid);
+  color: var(--ov-text-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 1px 0 var(--ov-border-strong);
+}
+.ov-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.ov-link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ov-text-3);
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+.ov-link-btn:hover {
+  color: var(--ov-accent-strong);
+  background: var(--ov-accent-soft);
+}
+
+.ov-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ov-text-2);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.ov-icon-btn:hover {
+  background: var(--ov-surface-strong);
+  border-color: var(--ov-border);
+  color: var(--ov-text);
+}
+.ov-icon-btn:active {
+  transform: scale(0.96);
+}
+.ov-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ov-icon-btn--sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.ov-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ov-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 640;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 180ms var(--ov-ease),
+    box-shadow 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.ov-btn:active {
+  transform: translateY(1px);
+}
+.ov-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.ov-btn--sm {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+.ov-btn--primary {
+  background: var(--ov-accent);
+  color: var(--ov-on-accent);
+  box-shadow:
+    0 10px 22px -10px var(--ov-accent-shadow),
+    inset 0 1px 0 var(--ov-white-key);
+}
+.ov-btn--primary:hover:not(:disabled) {
+  background: var(--ov-accent-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 26px -10px var(--ov-accent-shadow),
+    inset 0 1px 0 var(--ov-white-key);
+}
+.ov-btn--chamfer {
+  border-bottom-right-radius: 4px;
+}
+.ov-btn--ghost {
+  background: var(--ov-surface);
+  border-color: var(--ov-border);
+  color: var(--ov-text-2);
+}
+.ov-btn--ghost:hover {
+  background: var(--ov-surface-strong);
+  border-color: var(--ov-border-strong);
+  color: var(--ov-text);
+}
+
+.ov-spin {
+  animation: ovSpin 0.9s linear infinite;
+}
+
+.anim-in {
+  animation: ovFadeUp 0.22s var(--ov-ease) both;
+}
+
+.ov-skip {
+  position: fixed;
+  top: 8px;
+  left: 96px;
+  z-index: 200;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--ov-accent);
+  color: var(--ov-on-accent);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: var(--ov-shadow-md);
+  transform: translateY(-180%);
+  transition: transform 180ms var(--ov-ease);
+}
+.ov-skip:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--ov-text);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ovFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ovSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ovPulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes ovShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-in {
+  animation-name: fadeUp;
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+/* ---------- Legacy helpers ---------- */
+.brutal {
+  border: 1px solid var(--ov-border);
+  border-radius: var(--ov-radius-lg);
+  box-shadow: var(--ov-shadow-sm);
+}
+.brutal-hover {
+  transition: transform 0.18s var(--ov-ease), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.brutal-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ov-shadow-md);
+  border-color: var(--ov-border-strong);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ov-text-3);
+}
+
+/* Theme-aware legacy alert boxes & danger buttons (replaces dark-only hex) */
+.ov-legacy-error {
+  border: 1px solid color-mix(in srgb, var(--ov-rose) 38%, transparent);
+  background: color-mix(in srgb, var(--ov-rose) 9%, transparent);
+  color: var(--ov-rose);
+}
+.ov-legacy-warn {
+  border: 1px solid color-mix(in srgb, var(--ov-amber) 40%, transparent);
+  background: color-mix(in srgb, var(--ov-amber) 10%, transparent);
+  color: var(--ov-amber);
+}
+.ov-legacy-btn-danger {
+  background: color-mix(in srgb, var(--ov-rose) 9%, transparent);
+  color: var(--ov-rose);
+  border-color: color-mix(in srgb, var(--ov-rose) 38%, transparent);
+}
+.ov-legacy-btn-danger:hover {
+  background: color-mix(in srgb, var(--ov-rose) 16%, transparent);
+}
+
+/* ---------- React Flow overrides ---------- */
+.react-flow__background {
+  background: var(--ov-bg);
+}
+.react-flow__background pattern circle {
+  fill: var(--ov-canvas-dot) !important;
+}
+.react-flow__minimap {
+  background: var(--ov-surface-solid) !important;
+  border: 1px solid var(--ov-border);
+  border-radius: var(--ov-radius-md) !important;
+  box-shadow: var(--ov-shadow-md);
+}
+.react-flow__minimap-mask {
+  fill: var(--ov-minimap-mask) !important;
+}
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__edge-path {
+  stroke: var(--ov-text-3);
+  stroke-width: 1.6;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--ov-accent);
+}
+.react-flow__connection-path {
+  stroke: var(--ov-accent);
+}
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ov-surface-solid);
+  border: 1.5px solid var(--ov-text-3);
+}
+.react-flow__handle:hover {
+  border-color: var(--ov-accent);
+  background: var(--ov-accent);
+}
+.react-flow__node.selected .ov-node {
+  outline: 2px solid var(--ov-accent);
+  outline-offset: 4px;
+}
+.react-flow__node.preview-ghost {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.react-flow__node.preview-ghost .ov-node {
+  outline: 2px dashed var(--ov-accent);
+  outline-offset: 4px;
+}
+.react-flow__node.move-target .ov-node {
+  outline: 2px dashed var(--ov-accent);
+  outline-offset: 4px;
+}
+.react-flow__resize-control.handle {
+  border-radius: 4px;
+  border-color: var(--ov-accent);
+  background: var(--ov-surface-solid);
+}
+.react-flow__edge-text {
+  fill: var(--ov-text-2);
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+.react-flow__edge-textbg {
+  fill: var(--ov-surface-solid);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ov-stat-fill {
+    transition: none !important;
+  }
+  .ov-brain,
+  .ov-orbit,
+  .ov-empty-orb {
+    animation: none !important;
+  }
+}

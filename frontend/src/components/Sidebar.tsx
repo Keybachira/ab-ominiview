@@ -1,89 +1,134 @@
-import { NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
-  LayoutDashboard, FolderKanban, PenTool, ListChecks, BookOpen, BarChart3, Sparkles, Zap, Settings as SettingsIcon, Cpu,
-  FolderOpen, Compass, Brain, Cpu as CpuIcon,
+  BarChart3, BookOpen, Brain, ChevronRight, Compass, Cpu, FolderKanban, FolderOpen,
+  LayoutDashboard, ListChecks, PenTool, Settings as SettingsIcon, Sparkles, Zap,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { useUI } from '../lib/store'
 
-const GROUPS = [
-  { label: 'WORKSPACE', items: [
-    { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
-    { to: '/local', label: 'My Workspace', icon: FolderOpen },
-    { to: '/explorer', label: 'Local Projects', icon: Compass },
-  ]},
-  { label: 'MANAGEMENT', items: [
-    { to: '/projects', label: 'Projects', icon: FolderKanban },
-    { to: '/tasks', label: 'Tasks', icon: ListChecks },
-    { to: '/overview', label: 'Roadmaps', icon: LayoutDashboard },
-  ]},
-  { label: 'VISUALIZATION', items: [
-    { to: '/canvas', label: 'Infinite Canvas', icon: PenTool },
-    { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  ]},
-  { label: 'INTELLIGENCE', items: [
-    { to: '/brain', label: 'Project Brain', icon: Brain },
-    { to: '/knowledge', label: 'Knowledge', icon: BookOpen },
-    { to: '/insights', label: 'AI Insights', icon: Sparkles },
-    { to: '/automations', label: 'Automations', icon: Zap },
-  ]},
-  { label: 'SYSTEM', items: [
-    { to: '/ai-providers', label: 'AI Providers', icon: Cpu },
-    { to: '/settings', label: 'Settings', icon: SettingsIcon },
-  ]},
+interface NavChild {
+  to: string
+  label: string
+  icon: LucideIcon
+}
+
+interface NavItem {
+  to: string
+  label: string
+  icon: LucideIcon
+  children?: NavChild[]
+}
+
+const NAV: NavItem[] = [
+  { to: '/', label: 'Overview', icon: LayoutDashboard },
+  {
+    to: '/projects',
+    label: 'Projectos',
+    icon: FolderKanban,
+    children: [
+      { to: '/projects', label: 'Todos os projectos', icon: FolderKanban },
+      { to: '/tasks', label: 'Tarefas', icon: ListChecks },
+      { to: '/workspace', label: 'Workspace completo', icon: LayoutDashboard },
+      { to: '/local', label: 'Projectos locais', icon: FolderOpen },
+      { to: '/explorer', label: 'Explorer', icon: Compass },
+    ],
+  },
+  { to: '/canvas', label: 'Canvas', icon: PenTool },
+  {
+    to: '/insights',
+    label: 'Inteligência',
+    icon: Sparkles,
+    children: [
+      { to: '/insights', label: 'Insights', icon: Sparkles },
+      { to: '/brain', label: 'Project Brain', icon: Brain },
+      { to: '/knowledge', label: 'Conhecimento', icon: BookOpen },
+      { to: '/automations', label: 'Automações', icon: Zap },
+      { to: '/analytics', label: 'Analytics', icon: BarChart3 },
+    ],
+  },
+  {
+    to: '/settings',
+    label: 'Definições',
+    icon: SettingsIcon,
+    children: [
+      { to: '/settings', label: 'Definições', icon: SettingsIcon },
+      { to: '/ai-providers', label: 'AI Providers', icon: Cpu },
+    ],
+  },
 ]
 
+function isActivePath(pathname: string, item: NavItem): boolean {
+  if (item.to === '/') return pathname === '/' || pathname === '/overview'
+  if (pathname === item.to || pathname.startsWith(`${item.to}/`)) return true
+  return !!item.children?.some((child) => pathname === child.to || pathname.startsWith(`${child.to}/`))
+}
+
 export default function Sidebar() {
+  const { pathname } = useLocation()
   const ai = useUI((s) => s.aiStatus)
-  const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `group flex items-center gap-2.5 px-2.5 py-2 text-[13px] border-l-2 transition-all ${
-      isActive
-        ? 'border-acid bg-ink-800 text-ink-100'
-        : 'border-transparent text-ink-400 hover:text-ink-100 hover:bg-ink-850 hover:border-ink-600'
-    }`
+  const openAi = useUI((s) => s.openAi)
+
   return (
-    <aside className="w-[212px] shrink-0 h-full bg-ink-900 border-r border-ink-700 flex flex-col">
-      <div className="px-4 pt-5 pb-4 flex items-center gap-2.5">
-        <div className="w-7 h-7 bg-acid flex items-center justify-center text-ink-950 font-black text-sm select-none">O</div>
-        <div>
-          <div className="text-sm font-bold tracking-[0.18em] leading-none">OMNIVIEW</div>
-          <div className="font-mono text-[9px] text-ink-500 tracking-wider mt-1">LOCAL-FIRST · v0.4</div>
-        </div>
-      </div>
+    <aside className="ov-rail" aria-label="Navegação principal">
+      <Link to="/" className="ov-logo" aria-label="OMNIVIEW — Overview" title="OMNIVIEW">
+        <span className="ov-logo-mark">O</span>
+        <span className="ov-logo-dot" />
+      </Link>
 
-      <div className="px-4 pb-2">
-        <div className="h-px bg-ink-700" />
-      </div>
-
-      <nav className="flex-1 overflow-y-auto px-2 py-2 space-y-0.5">
-        {GROUPS.map((g) => (
-          <div key={g.label}>
-            <div className="px-2.5 pt-3 pb-1.5 flex items-center gap-2">
-              <span className="mono-label">{g.label}</span>
-              <span className="flex-1 h-px bg-ink-800" />
+      <nav className="ov-nav" aria-label="Secções">
+        {NAV.map((item) => {
+          const active = isActivePath(pathname, item)
+          const Icon = item.icon
+          return (
+            <div key={item.to} className="ov-nav-item">
+              <Link
+                to={item.to}
+                className={`ov-nav-link ${active ? 'is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                aria-label={item.label}
+                title={item.label}
+              >
+                <Icon size={20} strokeWidth={1.7} />
+                <span className="ov-nav-label">{item.label}</span>
+                {item.children && <ChevronRight size={9} className="ov-nav-caret" aria-hidden="true" />}
+              </Link>
+              {item.children && (
+                <div className="ov-nav-sub" role="group" aria-label={`${item.label} — sub-menu`}>
+                  <div className="ov-nav-sub-title">{item.label}</div>
+                  {item.children.map((child) => {
+                    const childActive = pathname === child.to || pathname.startsWith(`${child.to}/`)
+                    const ChildIcon = child.icon
+                    return (
+                      <Link
+                        key={child.to}
+                        to={child.to}
+                        className={`ov-nav-sub-link ${childActive ? 'is-active' : ''}`}
+                        aria-current={childActive ? 'page' : undefined}
+                      >
+                        <ChildIcon size={14} />
+                        <span>{child.label}</span>
+                      </Link>
+                    )
+                  })}
+                </div>
+              )}
             </div>
-            {g.items.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end as boolean | undefined} className={linkCls}>
-                {({ isActive }) => (
-                  <>
-                    <Icon size={15} className={isActive ? 'text-acid' : 'text-ink-500 group-hover:text-ink-300'} />
-                    <span>{label}</span>
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </div>
-        ))}
+          )
+        })}
       </nav>
 
-      <div className="p-3 border-t border-ink-700">
-        <NavLink to="/ai-providers" className="flex items-center gap-2 px-2 py-1.5 bg-ink-850 brutal-hover border border-ink-700">
-          <CpuIcon size={14} className={ai?.connected ? 'text-acid' : 'text-rose'} />
-          <div className="min-w-0">
-            <div className="text-[11px] leading-tight truncate">{ai?.connected ? 'IA ligada' : 'IA offline'}</div>
-            <div className="font-mono text-[9px] text-ink-500 truncate">{ai?.connected ? ai.configured_model : 'Ollama indisponível'}</div>
-          </div>
-          <span className={`ml-auto w-1.5 h-1.5 rounded-full shrink-0 ${ai?.connected ? 'bg-acid' : 'bg-rose'}`} />
-        </NavLink>
+      <div className="ov-rail-foot">
+        <button
+          type="button"
+          className="ov-rail-ai"
+          onClick={() => openAi()}
+          title={ai?.connected ? 'Assistente IA online' : 'Abrir assistente IA'}
+          aria-label="Abrir assistente IA"
+        >
+          <Sparkles size={16} />
+          <span className={`ov-health-dot ${ai?.connected ? '' : 'is-warning'}`} />
+          <span className="ov-rail-ai-label">IA</span>
+        </button>
       </div>
     </aside>
   )

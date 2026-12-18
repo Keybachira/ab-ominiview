@@ -43,12 +43,12 @@ export default function Workspace() {
 
   const k = data.kpi
   const kpis = [
-    { label: 'Projetos descobertos', value: k.discovered_projects, sub: `${k.directories} pasta(s) conectada(s)`, icon: FolderOpen, color: '#4cc9f0' },
-    { label: 'Importados para gestão', value: k.imported_projects, sub: `${k.management_projects} projeto(s) no total`, icon: FolderKanban, color: '#d4ff3f' },
-    { label: 'Ativos (gestão)', value: k.active_projects, sub: `${k.recent_active_projects} com atividade recente`, icon: Activity, color: '#4cc9f0' },
-    { label: 'Sem atividade recente', value: k.stalled_projects, sub: `mais de ${data.stalled_days} dias sem atividade`, icon: Clock, color: k.stalled_projects ? '#fbbf24' : '#7b869a' },
-    { label: 'Com problemas', value: k.projects_with_problems, sub: 'código e/ou tarefas atrasadas', icon: AlertTriangle, color: k.projects_with_problems ? '#fb7185' : '#7b869a' },
-    { label: 'Alterações (7 dias)', value: k.changes_last_7d, sub: `${k.analyses_done} análise(s) concluída(s)`, icon: Wrench, color: '#a78bfa' },
+    { label: 'Projetos descobertos', value: k.discovered_projects, sub: `${k.directories} pasta(s) conectada(s)`, icon: FolderOpen, color: 'var(--ov-cyan)' },
+    { label: 'Importados para gestão', value: k.imported_projects, sub: `${k.management_projects} projeto(s) no total`, icon: FolderKanban, color: 'var(--ov-accent)' },
+    { label: 'Ativos (gestão)', value: k.active_projects, sub: `${k.recent_active_projects} com atividade recente`, icon: Activity, color: 'var(--ov-cyan)' },
+    { label: 'Sem atividade recente', value: k.stalled_projects, sub: `mais de ${data.stalled_days} dias sem atividade`, icon: Clock, color: k.stalled_projects ? 'var(--ov-amber)' : 'var(--ov-text-3)' },
+    { label: 'Com problemas', value: k.projects_with_problems, sub: 'código e/ou tarefas atrasadas', icon: AlertTriangle, color: k.projects_with_problems ? 'var(--ov-rose)' : 'var(--ov-text-3)' },
+    { label: 'Alterações (7 dias)', value: k.changes_last_7d, sub: `${k.analyses_done} análise(s) concluída(s)`, icon: Wrench, color: 'var(--ov-violet)' },
   ]
   const maxTech = Math.max(1, ...data.tech_counts.map((t) => t.count))
   const unimported = data.local_projects.filter((p) => !p.imported_project_id)
@@ -88,12 +88,12 @@ export default function Workspace() {
                   <span className="text-ink-300 truncate">{t.name}</span>
                   <span className="font-mono text-[10px] text-ink-400">{t.count} projeto(s)</span>
                 </div>
-                <Progress value={(t.count / maxTech) * 100} color="#4cc9f0" height={4} />
+                <Progress value={(t.count / maxTech) * 100} color="var(--ov-cyan)" height={4} />
               </div>
             ))}
             {data.language_counts.length > 0 && (
               <div className="pt-2 border-t border-ink-800 flex flex-wrap gap-1.5">
-                {data.language_counts.slice(0, 10).map((l) => <Badge key={l.name} color="#a8b2c4">{l.name} · {l.count}</Badge>)}
+                {data.language_counts.slice(0, 10).map((l) => <Badge key={l.name} color="var(--ov-text-2)">{l.name} · {l.count}</Badge>)}
               </div>
             )}
           </div>
@@ -106,10 +106,10 @@ export default function Workspace() {
               <div key={d.id} className="border border-ink-700 bg-ink-850 p-2.5">
                 <div className="font-mono text-[11px] text-ink-100 truncate" title={d.path}>{shortPath(d.path, 42)}</div>
                 <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                  <Badge color="#4cc9f0">{d.projects} descoberto(s)</Badge>
-                  <Badge color="#d4ff3f">{d.imported} importado(s)</Badge>
-                  {d.watching ? <Badge color="#d4ff3f">● monitorizada</Badge> : <Badge color="#7b869a">monitorização desligada</Badge>}
-                  {!d.exists && <Badge color="#fb7185">pasta ausente</Badge>}
+                  <Badge color="var(--ov-cyan)">{d.projects} descoberto(s)</Badge>
+                  <Badge color="var(--ov-accent)">{d.imported} importado(s)</Badge>
+                  {d.watching ? <Badge color="var(--ov-accent)">● monitorizada</Badge> : <Badge color="var(--ov-text-3)">monitorização desligada</Badge>}
+                  {!d.exists && <Badge color="var(--ov-rose)">pasta ausente</Badge>}
                 </div>
                 <div className="text-[10px] text-ink-500 mt-1.5">Análises: {d.analysis_status.done || 0} concluída(s), {d.analysis_status.running || 0} em curso, {d.analysis_status.pending || 0} por analisar{d.analysis_status.error ? `, ${d.analysis_status.error} com erro` : ''}</div>
               </div>
@@ -146,7 +146,7 @@ export default function Workspace() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <Link to={`/projects/${p.id}`} className="text-sm font-semibold text-ink-100 hover:text-acid">{p.name}</Link>
                   <StatusBadge s={p.status} /><PriorityBadge p={p.priority} />
-                  {p.source_type === 'local' && <Badge color="#4cc9f0">pasta local</Badge>}
+                  {p.source_type === 'local' && <Badge color="var(--ov-cyan)">pasta local</Badge>}
                 </div>
                 {p.code && <div className="font-mono text-[10px] text-ink-500 mt-1 truncate" title={p.code.path}>{p.code.path}</div>}
               </div>
@@ -163,7 +163,7 @@ export default function Workspace() {
                     <span>{p.management.task_done}/{p.management.task_total} tarefas concluídas</span>
                     <span className="font-mono">{p.management.progress}%</span>
                   </div>
-                  <Progress value={p.management.progress} color={STATUS_COLOR[p.status] || '#d4ff3f'} />
+                  <Progress value={p.management.progress} color={STATUS_COLOR[p.status] || 'var(--ov-accent)'} />
                 </div>
                 <div className="text-[11px] text-ink-400 space-y-1">
                   <div className="flex justify-between"><span>Tarefas atrasadas</span><span className={p.management.task_overdue ? 'text-rose font-mono' : 'font-mono text-ink-500'}>{p.management.task_overdue}</span></div>
@@ -177,14 +177,14 @@ export default function Workspace() {
                 {p.code ? (
                   <>
                     <div className="flex flex-wrap gap-1.5 mb-2">
-                      {p.code.app_type && <Badge color="#4cc9f0">{p.code.app_type}</Badge>}
-                      <Badge color={ANALYSIS_COLOR[p.code.analysis_status] || '#7b869a'}>{ANALYSIS_LABEL[p.code.analysis_status] || p.code.analysis_status}</Badge>
-                      <Badge color={p.code.has_tests ? '#d4ff3f' : '#fbbf24'}>Testes: {p.code.has_tests ? 'sim' : 'não'}</Badge>
-                      <Badge color={p.code.git_present ? '#a8b2c4' : '#7b869a'}><GitBranch size={9} /> {p.code.git_present ? (p.code.git_branch || 'git') : 'sem git'}</Badge>
-                      {p.code.is_monorepo && <Badge color="#a78bfa"><Layers size={9} /> monorepo</Badge>}
+                      {p.code.app_type && <Badge color="var(--ov-cyan)">{p.code.app_type}</Badge>}
+                      <Badge color={ANALYSIS_COLOR[p.code.analysis_status] || 'var(--ov-text-3)'}>{ANALYSIS_LABEL[p.code.analysis_status] || p.code.analysis_status}</Badge>
+                      <Badge color={p.code.has_tests ? 'var(--ov-accent)' : 'var(--ov-amber)'}>Testes: {p.code.has_tests ? 'sim' : 'não'}</Badge>
+                      <Badge color={p.code.git_present ? 'var(--ov-text-2)' : 'var(--ov-text-3)'}><GitBranch size={9} /> {p.code.git_present ? (p.code.git_branch || 'git') : 'sem git'}</Badge>
+                      {p.code.is_monorepo && <Badge color="var(--ov-violet)"><Layers size={9} /> monorepo</Badge>}
                     </div>
                     <div className="flex flex-wrap gap-1 mb-2">
-                      {[...p.code.frameworks, ...p.code.languages].slice(0, 6).map((t) => <Badge key={t} color="#a8b2c4">{t}</Badge>)}
+                      {[...p.code.frameworks, ...p.code.languages].slice(0, 6).map((t) => <Badge key={t} color="var(--ov-text-2)">{t}</Badge>)}
                     </div>
                     <div className="text-[11px] text-ink-400 space-y-1">
                       <div className="truncate" title={p.code.architecture}>{p.code.architecture || 'Arquitetura ainda não analisada'}</div>
@@ -229,7 +229,7 @@ export default function Workspace() {
                 className="block bg-ink-850 border border-ink-700 p-2 hover:border-ink-500">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-ink-100 truncate">{p.name}</span>
-                  <Badge color="#fb7185">{(p.issues_count ?? p.issue_count ?? p.issues?.length ?? 0)} ponto(s)</Badge>
+                  <Badge color="var(--ov-rose)">{(p.issues_count ?? p.issue_count ?? p.issues?.length ?? 0)} ponto(s)</Badge>
                 </div>
                 {(p.issues || []).slice(0, 2).map((it, idx) => <div key={idx} className="text-[10.5px] text-ink-400 mt-1 truncate">• {it.title}</div>)}
               </Link>
@@ -242,7 +242,7 @@ export default function Workspace() {
             {data.recent_changes.length === 0 && <div className="text-[11px] text-ink-500 p-1">Sem alterações registadas. A monitorização regista ficheiros adicionados, modificados e removidos.</div>}
             {data.recent_changes.map((c) => (
               <div key={c.id} className="flex items-start gap-2 bg-ink-850 border border-ink-700 p-2">
-                <span className="w-1 self-stretch shrink-0" style={{ background: CHANGE_COLOR[c.change_type] || '#7b869a' }} />
+                <span className="w-1 self-stretch shrink-0" style={{ background: CHANGE_COLOR[c.change_type] || 'var(--ov-text-3)' }} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[11px] text-ink-100 truncate" title={c.summary}>{c.summary || `${CHANGE_LABEL[c.change_type] || c.change_type}: ${c.path}`}</div>
                   <div className="text-[10px] text-ink-500 font-mono mt-0.5 truncate">{c.project_name} · {fmtDateTime(c.detected_at)}{c.is_config ? ' · configuração' : ''}</div>
@@ -277,9 +277,9 @@ export default function Workspace() {
                     </td>
                     <td className="px-3 py-2 align-top">
                       <div className="flex flex-wrap gap-1">
-                        {p.app_type && <Badge color="#4cc9f0">{p.app_type}</Badge>}
-                        {p.is_monorepo && <Badge color="#a78bfa">monorepo</Badge>}
-                        {[...p.frameworks, ...p.languages].slice(0, 4).map((t) => <Badge key={t} color="#a8b2c4">{t}</Badge>)}
+                        {p.app_type && <Badge color="var(--ov-cyan)">{p.app_type}</Badge>}
+                        {p.is_monorepo && <Badge color="var(--ov-violet)">monorepo</Badge>}
+                        {[...p.frameworks, ...p.languages].slice(0, 4).map((t) => <Badge key={t} color="var(--ov-text-2)">{t}</Badge>)}
                       </div>
                     </td>
                     <td className="px-3 py-2 align-top text-ink-400">
@@ -287,15 +287,15 @@ export default function Workspace() {
                       <div className="text-[10px] text-ink-500 mt-0.5">{fmtAgo(p.inactive_days)}</div>
                     </td>
                     <td className="px-3 py-2 align-top">
-                      <Badge color={ANALYSIS_COLOR[p.analysis_status] || '#7b869a'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
-                      {p.analysis && p.analysis_status === 'running' && <div className="mt-1 w-[90px]"><Progress value={progressOf(p.analysis)} color="#4cc9f0" height={3} /></div>}
+                      <Badge color={ANALYSIS_COLOR[p.analysis_status] || 'var(--ov-text-3)'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
+                      {p.analysis && p.analysis_status === 'running' && <div className="mt-1 w-[90px]"><Progress value={progressOf(p.analysis)} color="var(--ov-cyan)" height={3} /></div>}
                       {p.analysis_status === 'done' && <div className="text-[10px] text-ink-500 mt-0.5">{p.issues_count} problema(s)</div>}
                     </td>
                     <td className="px-3 py-2 align-top">
-                      {p.preview ? <Badge color={p.has_tests ? '#d4ff3f' : '#fbbf24'}>{p.has_tests ? 'sim' : 'não'}</Badge> : <span className="text-ink-600">—</span>}
+                      {p.preview ? <Badge color={p.has_tests ? 'var(--ov-accent)' : 'var(--ov-amber)'}>{p.has_tests ? 'sim' : 'não'}</Badge> : <span className="text-ink-600">—</span>}
                     </td>
                     <td className="px-3 py-2 align-top">
-                      {p.imported_project_id ? <Badge color="#d4ff3f"><CheckCircle2 size={9} /> importado</Badge> : <span className="text-[10px] text-ink-500">só descoberto</span>}
+                      {p.imported_project_id ? <Badge color="var(--ov-accent)"><CheckCircle2 size={9} /> importado</Badge> : <span className="text-[10px] text-ink-500">só descoberto</span>}
                     </td>
                   </tr>
                 ))}

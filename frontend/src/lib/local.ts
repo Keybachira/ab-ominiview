@@ -14,17 +14,17 @@ export const STAGE_LABEL: Record<string, string> = {
 }
 
 export const ANALYSIS_COLOR: Record<string, string> = {
-  pending: '#7b869a', running: '#4cc9f0', done: '#d4ff3f', error: '#fb7185',
+  pending: 'var(--ov-text-3)', running: 'var(--ov-cyan)', done: 'var(--ov-accent)', error: 'var(--ov-rose)',
 }
 
 export const ANALYSIS_LABEL: Record<string, string> = {
   pending: 'Por analisar', running: 'A analisar', done: 'Analisada', error: 'Erro na análise',
 }
 
-export const SEVERITY_COLOR: Record<string, string> = { warning: '#fbbf24', info: '#4cc9f0', critical: '#fb7185' }
+export const SEVERITY_COLOR: Record<string, string> = { warning: 'var(--ov-amber)', info: 'var(--ov-cyan)', critical: 'var(--ov-rose)' }
 export const SEVERITY_LABEL: Record<string, string> = { warning: 'Atenção', info: 'Info', critical: 'Crítico' }
 
-export const CHANGE_COLOR: Record<string, string> = { added: '#d4ff3f', modified: '#4cc9f0', removed: '#fb7185' }
+export const CHANGE_COLOR: Record<string, string> = { added: 'var(--ov-accent)', modified: 'var(--ov-cyan)', removed: 'var(--ov-rose)' }
 export const CHANGE_LABEL: Record<string, string> = { added: 'Adicionado', modified: 'Modificado', removed: 'Removido' }
 
 export const KIND_LABEL: Record<string, string> = {

@@ -233,8 +233,8 @@ export default function LocalProjects() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-medium text-ink-100">{d.label || 'Pasta de trabalho'}</span>
-                  {!d.exists && <Badge color="#fb7185">pasta ausente</Badge>}
-                  {d.watching ? <Badge color="#d4ff3f">● a monitorizar</Badge> : <Badge color="#7b869a">monitorização desligada</Badge>}
+                  {!d.exists && <Badge color="var(--ov-rose)">pasta ausente</Badge>}
+                  {d.watching ? <Badge color="var(--ov-accent)">● a monitorizar</Badge> : <Badge color="var(--ov-text-3)">monitorização desligada</Badge>}
                 </div>
                 <div className="font-mono text-[11px] text-ink-300 mt-1 break-all" title={d.path}>{d.path}</div>
                 <div className="text-[10.5px] text-ink-500 mt-1.5">
@@ -291,27 +291,27 @@ export default function LocalProjects() {
           return (
             <div key={p.id} className={`brutal bg-ink-900 p-3.5 anim-in flex flex-col ${p.ignored ? 'opacity-60' : ''} ${isSel ? 'border-acid/60' : ''}`} style={{ animationDelay: `${i * 25}ms` }}>
               <div className="flex items-start gap-2.5">
-                <input type="checkbox" checked={isSel} disabled={!selectable} onChange={() => toggleSel(p.id)} title={selectable ? 'Selecionar para importar' : 'Já importado, ignorado ou pasta ausente'} className="mt-1 accent-[#d4ff3f]" />
+                <input type="checkbox" checked={isSel} disabled={!selectable} onChange={() => toggleSel(p.id)} title={selectable ? 'Selecionar para importar' : 'Já importado, ignorado ou pasta ausente'} className="mt-1 accent-[var(--ov-accent)]" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button onClick={() => nav(`/explorer?id=${p.id}`)} className="text-sm font-semibold text-ink-100 hover:text-acid cursor-pointer text-left">{p.name}</button>
-                    {p.app_type && <Badge color="#4cc9f0">{p.app_type}</Badge>}
-                    {p.is_monorepo && <Badge color="#a78bfa">monorepo · {p.modules.length} módulo(s)</Badge>}
-                    {p.imported_project_id && <Badge color="#d4ff3f">importado #{p.imported_project_id}</Badge>}
-                    {p.ignored && <Badge color="#7b869a">ignorado</Badge>}
-                    {!p.exists && <Badge color="#fb7185">pasta ausente</Badge>}
+                    {p.app_type && <Badge color="var(--ov-cyan)">{p.app_type}</Badge>}
+                    {p.is_monorepo && <Badge color="var(--ov-violet)">monorepo · {p.modules.length} módulo(s)</Badge>}
+                    {p.imported_project_id && <Badge color="var(--ov-accent)">importado #{p.imported_project_id}</Badge>}
+                    {p.ignored && <Badge color="var(--ov-text-3)">ignorado</Badge>}
+                    {!p.exists && <Badge color="var(--ov-rose)">pasta ausente</Badge>}
                   </div>
                   <div className="font-mono text-[10px] text-ink-500 mt-1 break-all" title={p.path}>{p.path}</div>
                 </div>
-                <Badge color={ANALYSIS_COLOR[p.analysis_status] || '#7b869a'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
+                <Badge color={ANALYSIS_COLOR[p.analysis_status] || 'var(--ov-text-3)'}>{ANALYSIS_LABEL[p.analysis_status] || p.analysis_status}</Badge>
               </div>
 
               {p.description && <p className="text-[11px] text-ink-400 mt-2 line-clamp-2 pl-6">{p.description}</p>}
 
               <div className="flex flex-wrap gap-1 mt-2.5 pl-6">
-                {p.languages.slice(0, 4).map((l) => <Badge key={`l-${l}`} color="#a8b2c4">{l}</Badge>)}
-                {p.frameworks.slice(0, 6).map((f) => <Badge key={`f-${f}`} color="#d4ff3f">{f}</Badge>)}
-                {p.git_present && <Badge color="#a8b2c4">git: {p.git_branch || 'sim'}</Badge>}
+                {p.languages.slice(0, 4).map((l) => <Badge key={`l-${l}`} color="var(--ov-text-2)">{l}</Badge>)}
+                {p.frameworks.slice(0, 6).map((f) => <Badge key={`f-${f}`} color="var(--ov-accent)">{f}</Badge>)}
+                {p.git_present && <Badge color="var(--ov-text-2)">git: {p.git_branch || 'sim'}</Badge>}
                 <span className="font-mono text-[10px] text-ink-600 ml-1">{p.file_count} ficheiro(s) · {p.dir_count} pasta(s) · {fmtAgo(p.changes_count ? 0 : null).replace('hoje', `${p.changes_count} alteração(ões)`)}</span>
               </div>
 
@@ -322,7 +322,7 @@ export default function LocalProjects() {
                       <div className="flex justify-between text-[10px] text-ink-400 mb-1">
                         <span>{STAGE_LABEL[an.stage] || an.stage}</span><span className="font-mono">{progressOf(an)}%</span>
                       </div>
-                      <Progress value={progressOf(an)} color="#4cc9f0" height={4} />
+                      <Progress value={progressOf(an)} color="var(--ov-cyan)" height={4} />
                     </>
                   )}
                   {p.analysis_status === 'done' && (

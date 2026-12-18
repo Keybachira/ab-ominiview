@@ -15,7 +15,7 @@ export interface CanvasActions {
 
 export const CanvasCtx = createContext<CanvasActions>({ onResize: () => {}, onResizeEnd: () => {} })
 
-const PIE_COLORS = ['#7b869a', '#4cc9f0', '#fb7185', '#d4ff3f', '#fbbf24', '#a78bfa']
+const PIE_COLORS = ['var(--ov-text-3)', 'var(--ov-cyan)', 'var(--ov-rose)', 'var(--ov-accent)', 'var(--ov-amber)', 'var(--ov-violet)']
 
 function ChartView({ metric }: { metric: string }) {
   const [data, setData] = useState<ChartData | null>(null)
@@ -41,10 +41,10 @@ function ChartView({ metric }: { metric: string }) {
   const series = data.series as Record<string, string | number>[]
   const isPie = ['task_status', 'task_priority', 'project_status'].includes(metric)
   const tooltip = {
-    contentStyle: { background: '#11141a', border: '1px solid #2c3340', borderRadius: 0, fontSize: 10, color: '#e6ebf2' },
-    labelStyle: { color: '#a8b2c4', fontSize: 10 },
-    itemStyle: { color: '#e6ebf2' },
-    cursor: { fill: 'rgba(76,201,240,0.08)', stroke: '#2c3340' },
+    contentStyle: { background: 'var(--ov-surface-solid)', border: '1px solid var(--ov-border-strong)', borderRadius: 8, fontSize: 10, color: 'var(--ov-text)' },
+    labelStyle: { color: 'var(--ov-text-2)', fontSize: 10 },
+    itemStyle: { color: 'var(--ov-text)' },
+    cursor: { fill: 'var(--ov-accent-soft)', stroke: 'var(--ov-accent)' },
   }
 
   return (
@@ -64,38 +64,38 @@ function ChartView({ metric }: { metric: string }) {
                   {series.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
                 </Pie>
                 <Tooltip {...tooltip} />
-                <Legend wrapperStyle={{ fontSize: 10, color: '#a8b2c4' }} />
+                <Legend wrapperStyle={{ fontSize: 10, color: 'var(--ov-text-2)' }} />
               </PieChart>
             </ResponsiveContainer>
           ) : metric === 'project_health' ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ left: -18, right: 4, top: 4 }}>
-                <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={{ stroke: 'var(--ov-border-strong)' }} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={false} tickLine={false} />
                 <Tooltip {...tooltip} />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Bar dataKey="real" name="Real" fill="#d4ff3f" barSize={12} />
-                <Bar dataKey="planeado" name="Planeado" fill="#4cc9f0" barSize={12} />
+                <Bar dataKey="real" name="Real" fill="var(--ov-accent)" barSize={12} />
+                <Bar dataKey="planeado" name="Planeado" fill="var(--ov-cyan)" barSize={12} />
               </BarChart>
             </ResponsiveContainer>
           ) : metric === 'tasks_by_project' ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ left: -18, right: 4, top: 4 }}>
-                <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={{ stroke: 'var(--ov-border-strong)' }} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={false} tickLine={false} />
                 <Tooltip {...tooltip} />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Bar dataKey="done" name="Concluídas" stackId="a" fill="#d4ff3f" barSize={20} />
-                <Bar dataKey="open" name="Abertas" stackId="a" fill="#4cc9f0" barSize={20} />
+                <Bar dataKey="done" name="Concluídas" stackId="a" fill="var(--ov-accent)" barSize={20} />
+                <Bar dataKey="open" name="Abertas" stackId="a" fill="var(--ov-cyan)" barSize={20} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ left: -18, right: 4, top: 4 }}>
-                <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 9 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={{ stroke: 'var(--ov-border-strong)' }} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 9 }} axisLine={false} tickLine={false} />
                 <Tooltip {...tooltip} />
-                <Bar dataKey="value" name="Valor" fill="#d4ff3f" barSize={20} />
+                <Bar dataKey="value" name="Valor" fill="var(--ov-accent)" barSize={20} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -116,7 +116,7 @@ export default function OVNode({ id, data, selected, type }: NodeProps<OVFlowNod
     const members = Array.isArray(data.memberIds) ? (data.memberIds as string[]) : []
     return (
       <div className="ov-node w-full h-full relative" data-node-type="group"
-        style={{ border: `1px dashed ${selected ? '#d4ff3f' : '#4cc9f0'}`, background: 'rgba(76,201,240,0.05)' }}>
+        style={{ border: `1px dashed ${selected ? 'var(--ov-accent)' : 'var(--ov-cyan)'}`, background: 'rgba(76,201,240,0.05)' }}>
         <div className="absolute -top-[20px] left-0 flex items-center gap-1.5 whitespace-nowrap">
           <span className="bg-ink-950/90 border border-cyan/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-cyan">{String(data.title || 'Grupo')}</span>
           <span className="font-mono text-[9px] text-ink-500">{members.length} elemento(s) · arraste para mover</span>
@@ -128,20 +128,20 @@ export default function OVNode({ id, data, selected, type }: NodeProps<OVFlowNod
   let body: React.ReactNode
   if (type === 'chart') {
     body = (
-      <div className="w-full h-full bg-[#0d1015] border border-ink-600">
+      <div className="w-full h-full bg-ink-900 border border-ink-600">
         <ChartView metric={(data.metric as string) || 'weekly_completed'} />
       </div>
     )
   } else if (type === 'heading') {
     body = (
       <div className="w-full h-full flex items-center px-4 border-l-4 border-acid" style={{ background: bg }}>
-        <span className="text-[16px] font-semibold tracking-tight text-ink-100 break-words">{text || 'Título'}</span>
+        <span className="text-[16px] font-semibold tracking-tight text-[var(--ov-node-ink)] break-words">{text || 'Título'}</span>
       </div>
     )
   } else if (type === 'sticky') {
     body = (
       <div className="w-full h-full p-3 overflow-hidden" style={{ background: bg, border: '1px solid rgba(255,255,255,0.14)', boxShadow: '3px 3px 0 0 #000' }}>
-        <div className="whitespace-pre-wrap text-[13px] leading-snug text-ink-100 break-words">{text || 'Nota…'}</div>
+        <div className="whitespace-pre-wrap text-[13px] leading-snug text-[var(--ov-node-ink)] break-words">{text || 'Nota…'}</div>
       </div>
     )
   } else if (type === 'text') {
@@ -153,33 +153,33 @@ export default function OVNode({ id, data, selected, type }: NodeProps<OVFlowNod
   } else if (type === 'shape') {
     body = (
       <div className="w-full h-full flex items-center justify-center p-3 text-center" style={{ background: bg, border: '2px solid rgba(255,255,255,0.35)' }}>
-        <span className="text-[13px] font-medium text-ink-100 break-words">{text || 'Forma'}</span>
+        <span className="text-[13px] font-medium text-[var(--ov-node-ink)] break-words">{text || 'Forma'}</span>
       </div>
     )
   } else if (type === 'project') {
     body = (
       <div className="w-full h-full p-3 overflow-hidden" style={{ background: bg, border: '1px solid rgba(212,255,63,0.35)' }}>
         <div className={labelCls}>Projeto</div>
-        <div className="text-[14px] font-semibold text-ink-100 mt-1 break-words">{text || 'Projeto'}</div>
-        {data.status ? <div className="text-[10px] text-ink-300 mt-2 font-mono">{String(data.status)}</div> : null}
+        <div className="text-[14px] font-semibold text-[var(--ov-node-ink)] mt-1 break-words">{text || 'Projeto'}</div>
+        {data.status ? <div className="text-[10px] text-[var(--ov-node-ink-soft)] mt-2 font-mono">{String(data.status)}</div> : null}
       </div>
     )
   } else if (type === 'task') {
     body = (
       <div className="w-full h-full p-3 overflow-hidden" style={{ background: bg, border: '1px solid rgba(76,201,240,0.35)' }}>
         <div className={labelCls}>Tarefa</div>
-        <div className="text-[12.5px] font-medium text-ink-100 mt-1 leading-snug break-words">{text || 'Tarefa'}</div>
+        <div className="text-[12.5px] font-medium text-[var(--ov-node-ink)] mt-1 leading-snug break-words">{text || 'Tarefa'}</div>
         <div className="flex items-center gap-2 mt-2 flex-wrap">
-          {data.status && <span className="font-mono text-[9px] px-1 border border-white/20 text-ink-200">{String(data.status)}</span>}
-          {data.priority && <span className="font-mono text-[9px] px-1 border border-white/20 text-ink-200">{String(data.priority)}</span>}
-          {data.due_date && <span className="font-mono text-[9px] text-ink-300">{fmtDate(String(data.due_date))}</span>}
+          {data.status && <span className="font-mono text-[9px] px-1 border border-white/20 text-[var(--ov-node-ink-soft)]">{String(data.status)}</span>}
+          {data.priority && <span className="font-mono text-[9px] px-1 border border-white/20 text-[var(--ov-node-ink-soft)]">{String(data.priority)}</span>}
+          {data.due_date && <span className="font-mono text-[9px] text-[var(--ov-node-ink-soft)]">{fmtDate(String(data.due_date))}</span>}
         </div>
       </div>
     )
   } else {
     body = (
       <div className="w-full h-full p-3 overflow-hidden" style={{ background: bg }}>
-        <div className="text-[13px] text-ink-100 break-words">{text}</div>
+        <div className="text-[13px] text-[var(--ov-node-ink)] break-words">{text}</div>
       </div>
     )
   }

@@ -582,6 +582,7 @@ function CanvasInner({ data, projects, onBoardChanged, onImported }: { data: Boa
   const captureCanvas = async () => {
     const live = stateRef.current.nodes
     if (live.length === 0) throw new Error('O canvas está vazio.')
+    const exportBg = getComputedStyle(document.documentElement).getPropertyValue('--ov-bg').trim() || '#f2efe9'
     const pad = 48
     const minX = Math.min(...live.map((n) => n.position.x)) - pad
     const minY = Math.min(...live.map((n) => n.position.y)) - pad
@@ -591,7 +592,7 @@ function CanvasInner({ data, projects, onBoardChanged, onImported }: { data: Boa
     const viewportEl = wrapperRef.current?.querySelector('.react-flow__viewport') as HTMLElement | null
     if (!viewportEl) throw new Error('Canvas não encontrado.')
     const dataUrl = await toPng(viewportEl, {
-      backgroundColor: '#08090b', width, height, pixelRatio: 1.5,
+      backgroundColor: exportBg, width, height, pixelRatio: 1.5,
       style: { width: `${width}px`, height: `${height}px`, transform: `translate(${-minX}px, ${-minY}px) scale(1)` },
     })
     return { dataUrl, width, height }
@@ -674,8 +675,8 @@ function CanvasInner({ data, projects, onBoardChanged, onImported }: { data: Boa
           maxZoom={2.5}
           proOptions={{ hideAttribution: true }}
         >
-          <Background variant={'dots' as never} gap={24} size={1.2} color="#1f242e" />
-          <MiniMap pannable zoomable nodeColor={(n) => ((n.data as { color?: string })?.color) || '#1e293b'} maskColor="rgba(8,9,11,0.72)" />
+          <Background variant={'dots' as never} gap={24} size={1.2} color="var(--ov-canvas-dot)" />
+          <MiniMap pannable zoomable nodeColor={(n) => ((n.data as { color?: string })?.color) || 'var(--ov-text-3)'} maskColor="var(--ov-minimap-mask)" />
 
           {/* Left toolbar */}
           <div className="absolute top-4 left-4 z-20 flex flex-col gap-1 items-start">
@@ -841,7 +842,7 @@ function CanvasInner({ data, projects, onBoardChanged, onImported }: { data: Boa
               </div>
             )}
             {cmdMsg && (
-              <div className={`mb-2 p-2.5 text-[11.5px] border anim-in ${cmdMsg.kind === 'error' ? 'bg-[#2a1116] border-[#5b2530] text-rose' : 'bg-ink-900 border-ink-600 text-ink-300'}`}>
+              <div className={`mb-2 p-2.5 text-[11.5px] border anim-in ${cmdMsg.kind === 'error' ? 'ov-legacy-error' : 'bg-ink-900 border-ink-600 text-ink-300'}`}>
                 {cmdMsg.text}
                 <button onClick={() => setCmdMsg(null)} className="ml-2 text-ink-500 hover:text-ink-100 cursor-pointer"><X size={11} className="inline" /></button>
               </div>

@@ -27,6 +27,12 @@ interface UIState {
   bumpData: () => void
   pendingPrompt: string | null
   setPendingPrompt: (p: string | null) => void
+  aiSheetOpen: boolean
+  aiPrompt: string | null
+  aiProjectId: number | null
+  openAi: (prompt?: string | null, projectId?: number | null) => void
+  consumeAiPrompt: () => void
+  closeAi: () => void
 }
 
 let toastId = 1
@@ -60,4 +66,10 @@ export const useUI = create<UIState>((set, get) => ({
   bumpData: () => set({ dataRev: get().dataRev + 1 }),
   pendingPrompt: null,
   setPendingPrompt: (p) => set({ pendingPrompt: p }),
+  aiSheetOpen: false,
+  aiPrompt: null,
+  aiProjectId: null,
+  openAi: (prompt = null, projectId = null) => set({ aiSheetOpen: true, aiPrompt: prompt ?? null, aiProjectId: projectId ?? null }),
+  consumeAiPrompt: () => set({ aiPrompt: null, aiProjectId: null }),
+  closeAi: () => set({ aiSheetOpen: false, aiPrompt: null, aiProjectId: null }),
 }))

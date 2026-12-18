@@ -23,7 +23,7 @@ const METRICS: { metric: string; label: string }[] = [
   { metric: 'workload', label: 'Tarefas abertas por responsável' },
   { metric: 'project_health', label: 'Progresso real vs planeado (%)' },
 ]
-const COLORS = ['#d4ff3f', '#4cc9f0', '#fb7185', '#fbbf24', '#a78bfa', '#7b869a', '#34d399']
+const COLORS = ['var(--ov-accent)', 'var(--ov-cyan)', 'var(--ov-rose)', 'var(--ov-amber)', 'var(--ov-violet)', 'var(--ov-text-3)', 'var(--ov-cyan)']
 
 function MetricChart({ data, type }: { data: ChartData | null; type: string }) {
   if (!data) return <div className="text-xs text-ink-500 p-3">A carregar…</div>
@@ -51,16 +51,16 @@ function MetricChart({ data, type }: { data: ChartData | null; type: string }) {
         {type === 'line' ? (
           <LineChart data={series} margin={{ top: 8, right: 12, left: -12 }}>
             <CartesianGrid stroke="#1f242e" vertical={false} />
-            <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-            <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
+            <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={false} tickLine={false} />
             <Tooltip {...tooltipStyle} /><Legend wrapperStyle={{ fontSize: 11 }} />
             {keys.map((k, i) => <Line key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]} strokeWidth={2} dot={{ r: 2 }} />)}
           </LineChart>
         ) : (
           <AreaChart data={series} margin={{ top: 8, right: 12, left: -12 }}>
             <CartesianGrid stroke="#1f242e" vertical={false} />
-            <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-            <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
+            <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={false} tickLine={false} />
             <Tooltip {...tooltipStyle} /><Legend wrapperStyle={{ fontSize: 11 }} />
             {keys.map((k, i) => <Area key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]} fill={COLORS[i % COLORS.length]} fillOpacity={0.18} strokeWidth={2} />)}
           </AreaChart>
@@ -73,7 +73,7 @@ function MetricChart({ data, type }: { data: ChartData | null; type: string }) {
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={series}>
           <PolarGrid stroke="#1f242e" />
-          <PolarAngleAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 10 }} />
+          <PolarAngleAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} />
           <PolarRadiusAxis tick={{ fill: '#4a5364', fontSize: 9 }} axisLine={false} />
           <Tooltip {...tooltipStyle} />
           {keys.map((k, i) => (
@@ -87,8 +87,8 @@ function MetricChart({ data, type }: { data: ChartData | null; type: string }) {
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={series} margin={{ top: 8, right: 12, left: -12 }}>
         <CartesianGrid stroke="#1f242e" vertical={false} />
-        <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-        <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={false} tickLine={false} />
+        <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
+        <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={false} tickLine={false} />
         <Tooltip {...tooltipStyle} /><Legend wrapperStyle={{ fontSize: 11 }} />
         {keys.map((k, i) => <Bar key={k} dataKey={k} fill={COLORS[i % COLORS.length]} barSize={keys.length > 1 ? 14 : 26} stackId={keys.length > 1 ? 's' : undefined} />)}
       </BarChart>
@@ -183,10 +183,10 @@ export default function Analytics() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={ov.charts.weekly_completed}>
                     <CartesianGrid stroke="#1f242e" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-                    <YAxis allowDecimals={false} tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={false} tickLine={false} width={24} />
+                    <XAxis dataKey="name" tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
+                    <YAxis allowDecimals={false} tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={false} tickLine={false} width={24} />
                     <Tooltip {...tooltipStyle} />
-                    <Area type="monotone" dataKey="value" name="Concluídas" stroke="#d4ff3f" strokeWidth={2} fill="#d4ff3f" fillOpacity={0.16} />
+                    <Area type="monotone" dataKey="value" name="Concluídas" stroke="var(--ov-accent)" strokeWidth={2} fill="var(--ov-accent)" fillOpacity={0.16} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -197,10 +197,10 @@ export default function Analytics() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={ov.charts.project_progress} layout="vertical" margin={{ left: 10, right: 20 }}>
                       <CartesianGrid stroke="#1f242e" horizontal={false} />
-                      <XAxis type="number" domain={[0, 100]} tick={{ fill: '#7b869a', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
-                      <YAxis type="category" dataKey="name" width={110} tick={{ fill: '#a8b2c4', fontSize: 10 }} axisLine={false} tickLine={false} />
+                      <XAxis type="number" domain={[0, 100]} tick={{ fill: 'var(--ov-text-3)', fontSize: 10 }} axisLine={{ stroke: '#2c3340' }} tickLine={false} />
+                      <YAxis type="category" dataKey="name" width={110} tick={{ fill: 'var(--ov-text-2)', fontSize: 10 }} axisLine={false} tickLine={false} />
                       <Tooltip {...tooltipStyle} />
-                      <Bar dataKey="value" name="Progresso" fill="#4cc9f0" barSize={16} />
+                      <Bar dataKey="value" name="Progresso" fill="var(--ov-cyan)" barSize={16} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}

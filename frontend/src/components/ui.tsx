@@ -8,18 +8,20 @@ export const STATUS_LABEL: Record<string, string> = {
   todo: 'A fazer', in_progress: 'Em progresso', blocked: 'Bloqueado', done: 'Concluído',
 }
 export const PRIORITY_COLOR: Record<string, string> = {
-  low: '#7b869a', medium: '#4cc9f0', high: '#fbbf24', critical: '#fb7185',
+  low: 'var(--ov-text-3)', medium: 'var(--ov-cyan)', high: 'var(--ov-amber)', critical: 'var(--ov-rose)',
 }
 export const STATUS_COLOR: Record<string, string> = {
-  todo: '#7b869a', in_progress: '#4cc9f0', blocked: '#fb7185', done: '#d4ff3f',
-  planning: '#7b869a', active: '#4cc9f0', on_hold: '#fbbf24', completed: '#d4ff3f', archived: '#4a5364',
+  todo: 'var(--ov-text-3)', in_progress: 'var(--ov-cyan)', blocked: 'var(--ov-rose)', done: 'var(--ov-accent)',
+  planning: 'var(--ov-text-3)', active: 'var(--ov-cyan)', on_hold: 'var(--ov-amber)', completed: 'var(--ov-accent)', archived: 'var(--ov-text-3)',
 }
 
-export function Badge({ children, color = '#7b869a', solid = false }: { children: ReactNode; color?: string; solid?: boolean }) {
+export function Badge({ children, color = 'var(--ov-text-3)', solid = false }: { children: ReactNode; color?: string; solid?: boolean }) {
   return (
     <span
-      className="inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider whitespace-nowrap"
-      style={solid ? { background: color, color: '#08090b' } : { color, border: `1px solid ${color}55`, background: `${color}14` }}
+      className="inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider whitespace-nowrap rounded-md"
+      style={solid
+        ? { background: color, color: '#ffffff' }
+        : { color, border: `1px solid color-mix(in srgb, ${color} 36%, transparent)`, background: `color-mix(in srgb, ${color} 9%, transparent)` }}
     >
       {children}
     </span>
@@ -27,13 +29,13 @@ export function Badge({ children, color = '#7b869a', solid = false }: { children
 }
 
 export function PriorityBadge({ p }: { p: string }) {
-  return <Badge color={PRIORITY_COLOR[p] || '#7b869a'}>{PRIORITY_LABEL[p] || p}</Badge>
+  return <Badge color={PRIORITY_COLOR[p] || 'var(--ov-text-3)'}>{PRIORITY_LABEL[p] || p}</Badge>
 }
 export function StatusBadge({ s }: { s: string }) {
-  return <Badge color={STATUS_COLOR[s] || '#7b869a'}>{STATUS_LABEL[s] || s}</Badge>
+  return <Badge color={STATUS_COLOR[s] || 'var(--ov-text-3)'}>{STATUS_LABEL[s] || s}</Badge>
 }
 
-export function Progress({ value, color = '#d4ff3f', height = 6 }: { value: number; color?: string; height?: number }) {
+export function Progress({ value, color = 'var(--ov-accent)', height = 6 }: { value: number; color?: string; height?: number }) {
   return (
     <div className="w-full bg-ink-800 overflow-hidden" style={{ height }}>
       <motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, value))}%` }}
@@ -47,11 +49,11 @@ export function Btn({ children, onClick, variant = 'default', type = 'button', d
   type?: 'button' | 'submit'; disabled?: boolean; className?: string; title?: string
 }) {
   const styles: Record<string, string> = {
-    primary: 'bg-acid text-ink-950 border-acid hover:bg-[#e2ff70] font-semibold',
+    primary: 'bg-acid text-ink-950 border-acid hover:bg-[var(--ov-accent-hover)] font-semibold',
     default: 'bg-ink-800 text-ink-100 border-ink-600 hover:border-ink-500 hover:bg-ink-700',
     outline: 'bg-transparent text-ink-100 border-ink-600 hover:border-acid hover:text-acid',
     ghost: 'bg-transparent text-ink-300 border-transparent hover:text-ink-100 hover:bg-ink-800',
-    danger: 'bg-[#2a1116] text-rose border-[#5b2530] hover:bg-[#3a161d]',
+    danger: 'ov-legacy-btn-danger',
   }
   return (
     <button type={type} title={title} onClick={onClick} disabled={disabled}

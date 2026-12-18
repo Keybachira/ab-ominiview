@@ -78,7 +78,7 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 max-w-[1200px]">
         <Panel title="Motor de IA · Ollama" action={<Cpu size={13} className="text-ink-500" />}>
           <div className="p-4 space-y-3">
-            <div className={`flex items-center gap-2 p-2.5 border text-xs ${ai?.connected ? 'border-[#3e5a12] bg-[#141c08] text-acid' : 'border-[#5b2530] bg-[#2a1116] text-rose'}`}>
+            <div className={`flex items-center gap-2 p-2.5 border text-xs ${ai?.connected ? 'border-ink-600 bg-ink-850 text-[var(--ov-accent-strong)]' : 'ov-legacy-error'}`}>
               <span className={`w-2 h-2 rounded-full ${ai?.connected ? 'bg-acid pulse-dot' : 'bg-rose'}`} />
               {ai?.connected ? `Ligado a ${ai.url} · ${ai.models.length} modelo(s)` : ai?.error || 'Sem ligação ao Ollama'}
             </div>
@@ -98,7 +98,7 @@ export default function SettingsPage() {
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={`Temperatura: ${form.temperature}`}>
-                <input type="range" min={0} max={1.5} step={0.05} value={form.temperature} onChange={(e) => setForm({ ...form, temperature: Number(e.target.value) })} className="w-full accent-[#d4ff3f]" />
+                <input type="range" min={0} max={1.5} step={0.05} value={form.temperature} onChange={(e) => setForm({ ...form, temperature: Number(e.target.value) })} className="w-full accent-[var(--ov-accent)]" />
               </Field>
               <Field label="Contexto (num_ctx)" hint="Tokens de contexto do modelo">
                 <Input type="number" min={512} max={131072} step={512} value={form.num_ctx} onChange={(e) => setForm({ ...form, num_ctx: Number(e.target.value) })} />
@@ -124,9 +124,9 @@ export default function SettingsPage() {
               {models.map((m) => (
                 <div key={m.name} className="flex items-center gap-2 px-2.5 py-2 bg-ink-850 border border-ink-700 text-xs">
                   <span className="truncate flex-1">{m.name}</span>
-                  {m.capabilities.map((c) => <Badge key={c} color="#7b869a">{c}</Badge>)}
+                  {m.capabilities.map((c) => <Badge key={c} color="var(--ov-text-3)">{c}</Badge>)}
                   <span className="font-mono text-[10px] text-ink-500">{(m.size / 1e9).toFixed(1)}GB</span>
-                  {form.model === m.name ? <Badge color="#d4ff3f" solid><Check size={9} /> ativo</Badge> : (
+                  {form.model === m.name ? <Badge color="var(--ov-accent)" solid><Check size={9} /> ativo</Badge> : (
                     <button onClick={() => save({ model: m.name })} className="text-[10px] text-acid hover:underline cursor-pointer">usar</button>
                   )}
                 </div>
@@ -141,7 +141,7 @@ export default function SettingsPage() {
             <div className="p-4 space-y-3">
               <label className="flex items-center justify-between text-xs cursor-pointer">
                 <span>Recalcular AI Insights quando os dados mudam</span>
-                <input type="checkbox" checked={form.monitoring_enabled} onChange={(e) => setForm({ ...form, monitoring_enabled: e.target.checked })} className="accent-[#d4ff3f] w-4 h-4" />
+                <input type="checkbox" checked={form.monitoring_enabled} onChange={(e) => setForm({ ...form, monitoring_enabled: e.target.checked })} className="accent-[var(--ov-accent)] w-4 h-4" />
               </label>
               <p className="text-[11px] text-ink-500">O motor de Insights analisa os dados quando são pedidos e guarda em cache enquanto nada muda (hash da versão dos dados). As análises ficam registadas no histórico de eventos.</p>
             </div>

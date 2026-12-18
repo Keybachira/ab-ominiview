@@ -6,10 +6,10 @@ import { useUI } from '../lib/store'
 import { Badge, Btn, Empty, Field, Input, PageHeader, Panel, Select, Textarea } from '../components/ui'
 
 const KIND_META: Record<string, { label: string; color: string; icon: typeof BookOpen }> = {
-  note: { label: 'Nota', color: '#a8b2c4', icon: BookOpen },
-  idea: { label: 'Ideia', color: '#fbbf24', icon: Lightbulb },
-  link: { label: 'Link', color: '#4cc9f0', icon: LinkIcon },
-  doc: { label: 'Documento', color: '#d4ff3f', icon: FileText },
+  note: { label: 'Nota', color: 'var(--ov-text-2)', icon: BookOpen },
+  idea: { label: 'Ideia', color: 'var(--ov-amber)', icon: Lightbulb },
+  link: { label: 'Link', color: 'var(--ov-cyan)', icon: LinkIcon },
+  doc: { label: 'Documento', color: 'var(--ov-accent)', icon: FileText },
 }
 
 const empty = { title: '', content: '', kind: 'note', project_id: '', url: '', tags: '' }
@@ -240,7 +240,7 @@ export default function Knowledge() {
             <Field label="Conteúdo">
               <Textarea rows={12} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="Escreva notas, ideias, decisões, referências…" />
             </Field>
-            {error && <div className="text-xs text-rose border border-[#5b2530] bg-[#2a1116] p-2">{error}</div>}
+            {error && <div className="text-xs ov-legacy-error p-2">{error}</div>}
             <div className="flex justify-end gap-2">
               <Btn variant="ghost" onClick={newNote}>Limpar</Btn>
               <Btn variant="primary" onClick={save} disabled={busy}><Save size={13} /> {busy ? 'A guardar…' : 'Guardar nota'}</Btn>

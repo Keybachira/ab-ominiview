@@ -76,7 +76,7 @@ export default function Tasks() {
               const late = t.status !== 'done' && t.due_date && (daysUntil(t.due_date) ?? 0) < 0
               return (
                 <div key={t.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 hover:bg-ink-850 group">
-                  <input type="checkbox" checked={t.status === 'done'} onChange={(e) => quickStatus(t, e.target.checked ? 'done' : 'todo')} className="accent-[#d4ff3f]" />
+                  <input type="checkbox" checked={t.status === 'done'} onChange={(e) => quickStatus(t, e.target.checked ? 'done' : 'todo')} className="accent-[var(--ov-accent)]" />
                   <div className="flex-1 min-w-[190px]">
                     <div className={`text-[13px] truncate ${t.status === 'done' ? 'line-through text-ink-500' : 'text-ink-100'}`}>{t.title}</div>
                     <div className="flex items-center gap-2 text-[10px] text-ink-500 mt-0.5 flex-wrap">
@@ -161,9 +161,9 @@ function QuickTaskModal({ task, projects, defaultProjectId, onClose, onSaved }: 
           <Field label="Responsável"><Input value={f.assignee} onChange={set('assignee')} /></Field>
           <Field label="Início"><Input type="date" value={f.start_date} onChange={set('start_date')} /></Field>
           <Field label="Prazo"><Input type="date" value={f.due_date} onChange={set('due_date')} /></Field>
-          <Field label={`Progresso: ${f.progress}%`}><input type="range" min={0} max={100} step={5} value={f.progress} onChange={set('progress')} className="w-full accent-[#d4ff3f]" /></Field>
+          <Field label={`Progresso: ${f.progress}%`}><input type="range" min={0} max={100} step={5} value={f.progress} onChange={set('progress')} className="w-full accent-[var(--ov-accent)]" /></Field>
         </div>
-        {error && <div className="text-xs text-rose border border-[#5b2530] bg-[#2a1116] p-2">{error}</div>}
+        {error && <div className="text-xs ov-legacy-error p-2">{error}</div>}
         <div className="flex justify-end gap-2">
           <Btn variant="ghost" onClick={onClose}>Cancelar</Btn>
           <Btn variant="primary" onClick={submit} disabled={busy}>{busy ? 'A guardar…' : 'Guardar tarefa'}</Btn>

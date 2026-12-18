@@ -1,0 +1,338 @@
+/* ============================================================
+   Command bar, AI sheet and floating canvas inspector
+   ============================================================ */
+
+.ov-command-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 16px 16px;
+  background: var(--ov-backdrop);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: ovBackdropIn 0.16s ease both;
+}
+
+.ov-command-panel {
+  width: min(640px, 100%);
+  max-height: min(620px, 80dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--ov-border-strong);
+  background: var(--ov-surface-solid);
+  box-shadow: var(--ov-shadow-lg), inset 0 1px 0 var(--ov-white-key);
+  animation: ovCmdIn 0.2s var(--ov-ease) both;
+}
+
+.ov-command-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ov-border-soft);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.ov-command-input-row:focus-within {
+  border-bottom-color: var(--ov-accent);
+  box-shadow: 0 1px 0 var(--ov-accent);
+}
+.ov-command-search-icon {
+  flex: none;
+  color: var(--ov-accent-strong);
+}
+.ov-command-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ov-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ov-command-input:focus-visible {
+  outline: none;
+}
+.ov-command-input::placeholder {
+  color: var(--ov-text-3);
+}
+
+.ov-command-list {
+  flex: 1;
+  min-height: 72px;
+  overflow-y: auto;
+  padding: 8px;
+  scrollbar-gutter: stable;
+}
+.ov-command-group {
+  padding: 9px 9px 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ov-text-3);
+}
+.ov-command-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ov-text);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+.ov-command-item.is-active {
+  background: var(--ov-accent-soft);
+  border-color: var(--ov-accent-soft-2);
+}
+.ov-command-item-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+  border: 1px solid var(--ov-border-soft);
+  background: var(--ov-surface-muted);
+  color: var(--ov-text-2);
+  transition: color 130ms ease, background 130ms ease;
+}
+.ov-command-item.is-active .ov-command-item-icon {
+  color: var(--ov-accent-strong);
+  background: var(--ov-surface-strong);
+}
+.ov-command-item-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ov-command-item-title {
+  font-size: 12.5px;
+  font-weight: 630;
+  line-height: 1.3;
+  color: var(--ov-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-command-item-sub {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ov-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-command-badge {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 99px;
+  border: 1px solid var(--ov-accent-soft-2);
+  background: var(--ov-accent-soft);
+  color: var(--ov-accent-strong);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.ov-command-arrow {
+  flex: none;
+  color: var(--ov-text-3);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 130ms ease, transform 160ms var(--ov-ease), color 130ms ease;
+}
+.ov-command-item.is-active .ov-command-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--ov-accent-strong);
+}
+.ov-command-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ov-border-soft);
+  background: var(--ov-surface-muted);
+  font-size: 10px;
+  color: var(--ov-text-3);
+}
+.ov-command-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ov-command-foot .ov-kbd {
+  margin-right: 1px;
+}
+
+@keyframes ovBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ovCmdIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Floating AI sheet ---------- */
+.ov-ai-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--ov-backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ov-ai-sheet {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 71;
+  width: min(430px, calc(100vw - 20px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--ov-border-strong);
+  background: var(--ov-surface-solid);
+  box-shadow: var(--ov-shadow-lg), inset 0 1px 0 var(--ov-white-key);
+}
+.ov-ai-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px 12px 16px;
+  border-bottom: 1px solid var(--ov-border-soft);
+}
+.ov-ai-sheet-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--ov-accent);
+  color: var(--ov-on-accent);
+  box-shadow: 0 8px 18px -8px var(--ov-accent-shadow), inset 0 1px 0 var(--ov-white-key);
+}
+.ov-ai-sheet-title {
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ov-text);
+}
+.ov-ai-sheet-head .ov-icon-btn {
+  margin-left: auto;
+}
+.ov-ai-sheet-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ov-ai-sheet-body > div {
+  flex: 1;
+  min-height: 0;
+}
+.ov-ai-sheet .mono-label {
+  color: var(--ov-text-3);
+}
+
+/* ---------- Canvas inspector (only when a node is selected) ---------- */
+.ov-canvas-inspector {
+  position: fixed;
+  top: 78px;
+  right: 16px;
+  z-index: 38;
+  width: 318px;
+  max-height: calc(100dvh - 100px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--ov-border-strong);
+  background: var(--ov-surface-solid);
+  box-shadow: var(--ov-shadow-lg);
+  animation: ovFadeUp 0.2s var(--ov-ease) both;
+}
+.ov-canvas-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 9px 14px;
+  border-bottom: 1px solid var(--ov-border-soft);
+  flex: none;
+}
+.ov-canvas-inspector > div:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ov-canvas-inspector > div:last-child > div {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .ov-command-overlay {
+    padding: 9vh 10px 10px;
+  }
+  .ov-command-panel {
+    border-radius: 20px;
+    max-height: 84dvh;
+  }
+  .ov-command-input-row {
+    padding: 12px 13px;
+  }
+  .ov-command-item {
+    padding: 8px;
+  }
+  .ov-command-foot {
+    padding: 9px 12px;
+  }
+  .ov-ai-sheet {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    border-radius: 22px;
+  }
+  .ov-canvas-inspector {
+    top: 66px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: calc(100dvh - 146px);
+  }
+}

@@ -95,7 +95,7 @@ function TaskModal({ open, onClose, task, projectId, project, initialStatus, onS
           </Select></Field>
         </div>
         <Field label={`Progresso: ${f.progress}%`}>
-          <input type="range" min={0} max={100} step={5} value={f.progress} onChange={set('progress')} className="w-full accent-[#d4ff3f]" />
+          <input type="range" min={0} max={100} step={5} value={f.progress} onChange={set('progress')} className="w-full accent-[var(--ov-accent)]" />
         </Field>
 
         {task && (
@@ -125,7 +125,7 @@ function TaskModal({ open, onClose, task, projectId, project, initialStatus, onS
             )}
           </div>
         )}
-        {error && <div className="text-xs text-rose border border-[#5b2530] bg-[#2a1116] p-2">{error}</div>}
+        {error && <div className="text-xs ov-legacy-error p-2">{error}</div>}
         <div className="flex justify-end gap-2 pt-1">
           <Btn variant="ghost" onClick={onClose}>Cancelar</Btn>
           <Btn variant="primary" onClick={submit} disabled={busy}>{busy ? 'A guardar…' : 'Guardar tarefa'}</Btn>
@@ -216,8 +216,8 @@ export default function ProjectDetail() {
           <h1 className="text-xl font-semibold tracking-tight">{p.name}</h1>
           <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
             <StatusBadge s={p.status} /><PriorityBadge p={p.priority} />
-            {p.category && <Badge color="#a8b2c4">{p.category}</Badge>}
-            {p.owners.map((o) => <Badge key={o} color="#d4ff3f">👤 {o}</Badge>)}
+            {p.category && <Badge color="var(--ov-text-2)">{p.category}</Badge>}
+            {p.owners.map((o) => <Badge key={o} color="var(--ov-accent)">👤 {o}</Badge>)}
           </div>
           {p.description && <p className="text-xs text-ink-400 mt-2 max-w-2xl">{p.description}</p>}
         </div>
@@ -276,7 +276,7 @@ export default function ProjectDetail() {
                 const d = daysUntil(m.due_date)
                 return (
                   <div key={m.id} className="flex items-start gap-2 bg-ink-850 border border-ink-700 p-2">
-                    <input type="checkbox" checked={m.status === 'done'} onChange={() => toggle('milestones', m)} className="mt-0.5 accent-[#d4ff3f]" />
+                    <input type="checkbox" checked={m.status === 'done'} onChange={() => toggle('milestones', m)} className="mt-0.5 accent-[var(--ov-accent)]" />
                     <div className="flex-1 min-w-0">
                       <div className={`text-xs ${m.status === 'done' ? 'line-through text-ink-500' : 'text-ink-100'}`}>{m.title}</div>
                       <div className={`text-[10px] ${d != null && d < 0 && m.status !== 'done' ? 'text-rose' : 'text-ink-500'}`}>
@@ -301,7 +301,7 @@ export default function ProjectDetail() {
               {p.objectives.length === 0 && <div className="text-[11px] text-ink-500">Sem objetivos definidos.</div>}
               {p.objectives.map((o) => (
                 <div key={o.id} className="flex items-start gap-2 bg-ink-850 border border-ink-700 p-2">
-                  <input type="checkbox" checked={o.status === 'done'} onChange={() => toggle('objectives', o)} className="mt-0.5 accent-[#d4ff3f]" />
+                  <input type="checkbox" checked={o.status === 'done'} onChange={() => toggle('objectives', o)} className="mt-0.5 accent-[var(--ov-accent)]" />
                   <div className="flex-1 min-w-0">
                     <div className={`text-xs ${o.status === 'done' ? 'line-through text-ink-500' : 'text-ink-100'}`}>{o.title}</div>
                     {o.target_date && <div className="text-[10px] text-ink-500"><Target size={10} className="inline mr-1" />{fmtDate(o.target_date)}</div>}
@@ -366,7 +366,7 @@ export default function ProjectDetail() {
                 const deps = p.dependencies.filter((x) => x.task_id === t.id)
                 return (
                   <div key={t.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 hover:bg-ink-850 group">
-                    <input type="checkbox" checked={t.status === 'done'} onChange={(e) => setStatus(t, e.target.checked ? 'done' : 'todo')} className="accent-[#d4ff3f]" />
+                    <input type="checkbox" checked={t.status === 'done'} onChange={(e) => setStatus(t, e.target.checked ? 'done' : 'todo')} className="accent-[var(--ov-accent)]" />
                     <div className="flex-1 min-w-[190px]">
                       <div className={`text-[13px] truncate ${t.status === 'done' ? 'line-through text-ink-500' : 'text-ink-100'}`}>{t.title}</div>
                       <div className="flex items-center gap-2 mt-0.5 text-[10px] text-ink-500 flex-wrap">
@@ -489,8 +489,8 @@ function RoadmapTab({ p }: { p: PD }) {
               const linked = p.tasks.filter((t) => t.milestone_id === m.id)
               const d = linked.filter((t) => t.status === 'done').length
               return (
-                <div key={`m${m.id}`} className="brutal bg-ink-900 p-3 border-l-4" style={{ borderLeftColor: '#a78bfa' }}>
-                  <div className="flex items-center gap-1.5 mb-1"><Flag size={12} className="text-[#a78bfa]" /><span className="mono-label text-[#a78bfa]">Milestone</span></div>
+                <div key={`m${m.id}`} className="brutal bg-ink-900 p-3 border-l-4" style={{ borderLeftColor: 'var(--ov-violet)' }}>
+                  <div className="flex items-center gap-1.5 mb-1"><Flag size={12} className="text-[var(--ov-violet)]" /><span className="mono-label text-[var(--ov-violet)]">Milestone</span></div>
                   <div className="text-xs text-ink-100 font-medium">{m.title}</div>
                   <div className="text-[10px] text-ink-500 mt-1">{fmtDate(m.due_date)} · {d}/{linked.length} tarefas · {m.status === 'done' ? 'concluído' : 'aberto'}</div>
                   {linked.length > 0 && <div className="mt-2"><Progress value={linked.length ? (d / linked.length) * 100 : 0} height={3} /></div>}

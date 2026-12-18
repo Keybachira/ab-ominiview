@@ -276,9 +276,9 @@ export default function Automations() {
             </Field>
           )}
           <label className="flex items-center gap-2 text-xs cursor-pointer">
-            <input type="checkbox" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} className="accent-[#d4ff3f]" /> Ativa
+            <input type="checkbox" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} className="accent-[var(--ov-accent)]" /> Ativa
           </label>
-          {error && <div className="text-xs text-rose border border-[#5b2530] bg-[#2a1116] p-2">{error}</div>}
+          {error && <div className="text-xs ov-legacy-error p-2">{error}</div>}
           <div className="flex justify-end gap-2 pt-1">
             <Btn variant="ghost" onClick={() => setModal({ open: false, editing: null })}>Cancelar</Btn>
             <Btn variant="primary" onClick={save} disabled={busy}>{busy ? 'A guardar…' : 'Guardar automação'}</Btn>

@@ -91,7 +91,7 @@ export function GanttTab({ p, onEdit }: { p: PD; onEdit: (t: Task) => void }) {
             {rows.map((r) => {
               const left = dDiff(min, r.start) * DAY
               const width = (dDiff(r.start, r.end) + 1) * DAY
-              const color = STATUS_COLOR[r.task.status] || '#7b869a'
+              const color = STATUS_COLOR[r.task.status] || 'var(--ov-text-3)'
               const prog = r.task.status === 'done' ? 100 : r.task.progress || 0
               return (
                 <div key={r.task.id} className="flex items-stretch border-b border-ink-800 h-[34px]">
@@ -99,11 +99,11 @@ export function GanttTab({ p, onEdit }: { p: PD; onEdit: (t: Task) => void }) {
                     <span className="w-1.5 h-1.5 shrink-0" style={{ background: color }} />
                     <span className="truncate" title={r.task.title}>{r.task.title}</span>
                   </div>
-                  <div className="relative shrink-0" style={{ width: chartW, backgroundImage: `repeating-linear-gradient(to right, #1a1f28 0 1px, transparent 1px ${DAY}px)` }}>
+                  <div className="relative shrink-0" style={{ width: chartW, backgroundImage: `repeating-linear-gradient(to right, var(--ov-border) 0 1px, transparent 1px ${DAY}px)` }}>
                     <button onClick={() => onEdit(r.task)}
                       title={`${r.task.title} · ${dIso(r.start)} → ${dIso(r.end)} · ${STATUS_LABEL[r.task.status]} · ${prog}%`}
                       className="absolute top-[6px] h-[22px] border cursor-pointer hover:brightness-125 transition-[filter] overflow-hidden text-left"
-                      style={{ left, width: Math.max(width, 10), borderColor: color, background: `${color}33` }}>
+                      style={{ left, width: Math.max(width, 10), borderColor: color, background: `color-mix(in srgb, ${color} 22%, transparent)` }}>
                       <span className="absolute left-0 top-0 bottom-0 opacity-30" style={{ width: `${prog}%`, background: color }} />
                       {width >= 70 && <span className="relative z-10 px-1.5 text-[9.5px] text-ink-100 whitespace-nowrap">{r.task.assignee || r.task.title}</span>}
                     </button>
@@ -183,7 +183,7 @@ export function CalendarTab({ p, onEdit }: { p: PD; onEdit: (t: Task) => void })
               <div key={iso} className={`bg-ink-900 min-h-[92px] p-1.5 space-y-1 ${isToday ? 'ring-1 ring-inset ring-acid' : ''}`}>
                 <div className={`font-mono text-[10px] ${isToday ? 'text-acid font-bold' : 'text-ink-500'}`}>{d.getDate()}</div>
                 {dayMs.map((m) => (
-                  <div key={`m${m.id}`} className="flex items-center gap-1 text-[9.5px] text-[#c4b5fd] truncate" title={`Milestone: ${m.title} (${m.status})`}>
+                  <div key={`m${m.id}`} className="flex items-center gap-1 text-[9.5px] text-[var(--ov-violet)] truncate" title={`Milestone: ${m.title} (${m.status})`}>
                     <Flag size={9} className="shrink-0" /> <span className="truncate">{m.title}</span>
                   </div>
                 ))}
@@ -192,7 +192,7 @@ export function CalendarTab({ p, onEdit }: { p: PD; onEdit: (t: Task) => void })
                   return (
                     <button key={t.id} onClick={() => onEdit(t)} title={`${t.title} · ${STATUS_LABEL[t.status]}${t.assignee ? ` · ${t.assignee}` : ''}`}
                       className={`w-full text-left flex items-center gap-1 px-1 py-0.5 text-[9.5px] border-l-2 bg-ink-850 hover:bg-ink-800 cursor-pointer ${t.status === 'done' ? 'opacity-60' : ''} ${late ? 'text-rose' : 'text-ink-200'}`}
-                      style={{ borderLeftColor: late ? '#fb7185' : STATUS_COLOR[t.status] }}>
+                      style={{ borderLeftColor: late ? 'var(--ov-rose)' : STATUS_COLOR[t.status] }}>
                       <span className={`truncate ${t.status === 'done' ? 'line-through' : ''}`}>{t.title}</span>
                     </button>
                   )
